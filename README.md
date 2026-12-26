@@ -54,10 +54,30 @@ av friska celler har båda generna på” och rangordnar efter störst skillnad.
   här i repot med ett tydligt meddelande och skickas till GitHub.
 - **Små ändringar**: `tools/autopush.py` körs varje timme av Schemaläggaren i
   Windows. Den sparar och skickar bara om något faktiskt har ändrats – annars
-  gör den inget. Loggen hamnar i `.autopush.log`.
+  gör den inget. Loggen hamnar i `.autopush.log`. Om en timme misslyckas
+  (t.ex. offline) ligger ändringen kvar och skickas nästa timme.
 - Dessutom körs en automatisk kontroll på GitHub varje timme
   (`.github/workflows/hourly-check.yml`) som kollar att skriptet fortfarande
   är giltig Python och att inga `TODO` finns kvar.
+
+### Sätta upp tim-pushen på en ny dator
+
+Kör i projektmappen (kräver att GitHub CLI är inloggat, `gh auth login`):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\setup_hourly.ps1
+```
+
+Uppgiften heter `RollKontakt autopush`. Så tar du bort den igen:
+
+```powershell
+schtasks.exe /Delete /TN "RollKontakt autopush" /F
+```
+
+Tim-pushen körs bara när datorn är på och du är inloggad. Timmar då datorn är
+av stängs inte igen – nästa gång den kör skickas allt som ligger kvar. Om samma
+fil har ändrats på både datorn och GitHub samtidigt kan den inte lösa det
+själv: då står `FEL` i `.autopush.log` och en människa får lösa konflikten.
 
 ## Nästa steg (v0.2)
 

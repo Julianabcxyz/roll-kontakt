@@ -35,7 +35,10 @@ if ($LASTEXITCODE -ne 0) {
     throw "Kunde inte skapa uppgiften."
 }
 
-& schtasks.exe /Query /TN $taskNamn /FO LIST /V | Select-String -Pattern "TaskName|Status|Next Run Time|Task To Run|Granska|Status|Nu" | ForEach-Object { $_.Line }
+& schtasks.exe /Query /TN $taskNamn /FO LIST
+if ($LASTEXITCODE -ne 0) {
+    throw "Uppgiften skapades men kunde inte hittas igen."
+}
 Write-Output ""
 Write-Output "Klart. Uppgiften '$taskNamn' kor varje timme."
 Write-Output "Kommando: $kommando"
