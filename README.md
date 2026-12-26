@@ -6,12 +6,10 @@ föras tillbaka till ett friskt tillstånd – innan någon rör ett provrör.
 Allt körs gratis i Google Colab eller Kaggle. Ingen data laddas ner manuellt.
 Ingen betalprogramvara används.
 
-## Versioner
-
 | Version | Data | Vad den visar |
 |---|---|---|
 | v0.1 | Bukspottkörtel, frisk + typ 2-diabetes (E-MTAB-5061, EBI) | Att hela kedjan fungerar: data → AND-gates → UMAP → Optimal Transport |
-| **v0.2** | **Hud, frisk vävnad + basalcellscancer (CZ CELLxGENE)** | **Samma kedja på riktig cancer, och bara celler av samma celltyp** |
+| **v0.2** | **Hud, frisk vävnad + basalcellscancer (CZ CELLxGENE)** | **Samma kedja på riktig cancer, med rättvis jämförelse** |
 
 ## Version 0.2 – riktig cancer (kör den här)
 
@@ -20,7 +18,8 @@ Ingen betalprogramvara används.
 1. Öppna en ny notebook i [Google Colab](https://colab.research.google.com/).
 2. Kopiera hela innehållet i `roll_kontakt_v02.py`.
 3. Klistra in i en cell (eller dela upp vid varje `# CELL`-rad).
-4. Klicka Kör. Tar ca 1,5–2 minuter på gratis-CPU.
+4. Klicka Kör. Tar ca 2 minuter på gratis-CPU, plus ca 1 minut första gången
+   när biblioteken installeras.
 
 ### Datan
 
@@ -28,9 +27,17 @@ CZ CELLxGENE Discover, dataset `14363b6e-3428-45b0-8704-10fd5d6316df`
 (”Epithelial bcc and normal_scRNAseq”, PNAS 2023, doi:10.1073/pnas.2313326120).
 9841 celler från hud: 7101 friska och 2740 cancerceller (basalcellscancer).
 
-Skriptet väljer automatiskt den celltyp som finns i båda grupperna med flest
-cancerceller: **hårfollikel-keratinocyter** (4793 friska, 2235 cancerceller).
-Då jämförs samma sorts celler med varandra, inte äpplen med päron.
+Skriptet gör en **rättvis jämförelse** i tre steg:
+
+1. **Samma celltyp:** hårfollikel-keratinocyter (den celltyp som finns i båda
+   grupperna med flest cancerceller).
+2. **Samma kroppsdel och samma kön:** bara friska celler från ansiktshud
+   (kind, panna, tinning, öra, näsa) och från män, precis som tumörcellerna.
+   Kvar: 332 friska celler och 2235 cancerceller. Då kan inte kön eller
+   kroppsdel förklara skillnaden.
+3. **Donatorkoll:** varje genpar måste fungera i *alla* cancordonatorer
+   (minst 20 celler per donator, minst 10 % av cellerna med båda generna på)
+   och i *ingen* frisk donator (högst 5 %).
 
 ### Vad skriptet gör
 
@@ -45,27 +52,38 @@ Då jämförs samma sorts celler med varandra, inte äpplen med päron.
 
 ### Resultat från en testkörning
 
-- 7028 celler: 4793 friska, 2235 cancerceller.
-- 5 AND-gates (andel celler med BÅDA generna på):
+- 2567 celler: 332 friska, 2235 cancerceller.
+- 127 kandidatgener, 41 godkända genpar efter donatorkollen.
+- 5 AND-gates:
 
-  | Genpar | Cancerceller | Friska celler |
-  |---|---|---|
-  | SPON2 + EDIL3 | 55,3 % | 0,38 % |
-  | IGKC + PTCH1 | 43,6 % | 0,15 % |
-  | CD24 + LMO3 | 33,4 % | 0,04 % |
-  | VCAN + PTCH2 | 30,6 % | 0,52 % |
-  | TAGLN + MYLK | 30,5 % | 0,96 % |
+  | Genpar | Cancerceller | Friska celler | Sämsta cancordonator | Värsta friskdonator |
+  |---|---|---|---|---|
+  | CHCHD7 + EPCAM | 38,6 % | 0,90 % | 10,0 % | 3,8 % |
+  | PDGFA + LGALS8 | 29,2 % | 0,60 % | 12,0 % | 1,9 % |
+  | GJB6 + MAGI1 | 26,8 % | 0,30 % | 10,0 % | 3,3 % |
+  | TFAP2B + GALNT11 | 25,9 % | 0,00 % | 10,0 % | 0,0 % |
+  | LRIG3 + BGN | 24,0 % | 0,90 % | 10,0 % | 4,0 % |
 
 - Wasserstein-avstånd (hur långt det är mellan cancertillstånd och friskt
-  tillstånd): 18,56.
+  tillstånd): 20,96.
 - Tre bilder sparas: `roll_kontakt_v02_karta.png`,
   `roll_kontakt_v02_forflyttning.png`, `roll_kontakt_v02_and_gates.png`.
 
-Bra att veta: PTCH1 och PTCH2 är kända gener i Hedgehog-signalvägen, som är
-kopplad till basalcellscancer. Att de dyker upp är ett gott tecken.
+Bra att veta: EPCAM, PDGFA och TFAP2B är kända gener i hud och cancer, så det
+är rimliga fynd att undersöka vidare.
 
-Ingen gen är bokstavligt 0 % i friska celler. Därför kräver koden ”högst 1 %
-av friska celler har båda generna på” och rangordnar efter störst skillnad.
+### Ärligt förbehåll (läs detta)
+
+- **Ingen donator har både cancerceller och friska celler.** Cancercellerna
+  kommer från andra personer än de friska cellerna. Därför kan personen
+  (arv, ålder, behandling) fortfarande spela in. Donatorkollen minskar risken
+  men tar inte bort den.
+- Fynden är **kandidater att undersöka**, inte färdiga läkemedelsmål.
+- Generna mäts som RNA (cellens budskap), inte som protein på cellytan. Ett
+  läkemedel kan bara nå proteiner som sitter på utsidan. Nästa steg är att
+  kolla kandidaterna i Human Protein Atlas.
+- Ingen gen är bokstavligt 0 % i friska celler. Därför kräver koden ”högst
+  1 % av friska celler har båda generna på”.
 
 ## Version 0.1 – beviset
 
@@ -121,9 +139,8 @@ själv: då står `FEL` i `.autopush.log` och en människa får lösa konflikten
 
 1. Fler cancertyper (t.ex. bröstcancer och tjocktarmscancer) med samma kod.
 2. Kolla AND-gates mot Human Protein Atlas: sitter proteinerna på cellytan?
-   Bara ytprotein kan nås av ett läkemedel.
-3. Förfina OT: mät hur långt varje celltyp flyttas och jämför med en
-   slumpsimulering (kontroll).
+3. Jämför med en slumpsimulering (kontroll) för att se hur mycket bättre
+   Optimal Transport är än att flytta cellerna på måfå.
 4. Testa en färdigtränad modell (Geneformer/scGPT) för att föreslå vilka
    gener som styr pilarna.
 

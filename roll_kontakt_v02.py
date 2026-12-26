@@ -4,10 +4,17 @@
 #  Skillnad mot v0.1:
 #   * Datan är nu RIKTIG cancer: basalcellscancer i hud jämfört med
 #     frisk hud, hämtad direkt från CZ CELLxGENE Discover.
-#   * Vi jämför bara celler av SAMMA celltyp (hårfollikel-keratinocyter),
-#     så att skillnader inte bara beror på att olika celltyper blandas.
+#   * Vi jämför bara celler av SAMMA celltyp (hårfollikel-keratinocyter)
+#     och friska celler från SAMMA kroppsdel och SAMMA kön som tumören.
+#     Då kan inte celltyp, kroppsdel eller kön förklara skillnaden.
+#   * Varje AND-gate måste fungera i ALLA cancordonatorer, inte bara i en.
+#     Det skyddar mot att en enda donator lurar oss.
 #   * AND-gates ("polis-logik"), UMAP-karta och Optimal Transport med
 #     pilar fungerar som i v0.1.
+#
+#  Ärligt förbehåll: ingen donator har både cancerceller och friska celler.
+#  Resultatet är kandidater att undersöka, inte färdiga läkemedelsmål.
+#  Generna mäts som RNA (budskap), inte som protein på cellytan.
 #
 #  Vad det här skriptet gör:
 #   1. Installerar biblioteken som behövs.
@@ -134,6 +141,22 @@ def valj_celltyp(adata, minsta=200):
     return vald
 
 
+def matcha_frisk_baslinje(adata):
+    """Behåll alla cancerceller, men bara friska celler från samma kroppsdel
+    (t.ex. ansiktshud) och samma kön som cancercellerna.
+    Då kan inte kön eller kroppsdel förklara skillnaden mellan grupperna."""
+    sjuk = (adata.obs["status"] == SJUK).to_numpy()
+    platser = adata.obs.loc[sjuk, "tissue"].astype(str).unique()
+    kon = adata.obs.loc[sjuk, "sex"].astype(str).mode()[0]
+    frisk = (adata.obs["status"] == FRISK).to_numpy()
+    frisk_bra = frisk & adata.obs["tissue"].astype(str).isin(platser).to_numpy() \
+        & (adata.obs["sex"].astype(str) == kon).to_numpy()
+    print(f"\nFriska celler matchas med tumören: samma kroppsdel ({', '.join(platser)}) "
+          f"och samma kön ({kon}).")
+    print(f"  Friska celler kvar: {int(frisk_bra.sum())} av {int(frisk.sum())}.")
+    return adata[(sjuk | frisk_bra)].copy()
+
+
 def hamta_dataset():
     """Laddar ner och förbereder ett AnnData-objekt (celler x gener)."""
     print("Hämtar data från CZ CELLxGENE Discover (öppen forskningsdata) ...")
@@ -164,6 +187,9 @@ def hamta_dataset():
     vald = valj_celltyp(adata)
     if vald is not None:
         adata = adata[adata.obs["cell_type"] == vald].copy()
+
+    # Friska celler från samma kroppsdel och samma kön som tumören.
+    adata = matcha_frisk_baslinje(adata)
 
     print("\nDatasetet är laddat:")
     print(adata)
@@ -200,8 +226,20 @@ print(adata.obs["status"].value_counts().to_string())
 #   - A och B är PÅ i många cancerceller
 #   - A och B är AV i nästan alla friska celler
 #   - nästan ingen frisk cell har BÅDA på samtidigt (högst 1 %)
-def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01, topp=5):
-    """Returnerar en tabell med de bästa genparen (AND-gates)."""
+def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01,
+                    minsta_donatorceller=20, krav_cancordonator=0.10,
+                    max_friskdonator=0.05, topp=5):
+    """Returnerar en tabell med de bästa genparen (AND-gates).
+
+    Krav för ett genpar (A, B):
+      * A och B är var för sig på i minst 25 % av cancercellerna.
+      * A och B är var för sig på i högst 10 % av de friska cellerna.
+      * BÅDA är samtidigt på i högst 1 % av de friska cellerna.
+      * I VARJE cancordonator (med minst 20 celler) har minst 10 % av
+        cellerna båda generna på.
+      * Ingen frisk donator (med minst 20 celler) har båda på i mer än 5 %.
+    Rankning: störst skillnad mellan cancerceller och friska celler.
+    """
     sjuk = (adata.obs["status"] == SJUK).to_numpy()
     frisk = (adata.obs["status"] == FRISK).to_numpy()
     n_sjuk, n_frisk = int(sjuk.sum()), int(frisk.sum())
@@ -221,6 +259,7 @@ def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01, t
         return pd.DataFrame()
 
     # Behåll de 80 starkaste kandidaterna (snabbar upp parsökningen).
+    antal_alla = len(kandidater)
     kandidater = kandidater[np.argsort(andel_sjuk[kandidater])[::-1]][:80]
 
     # Räkna hur många celler som har BÅDA generna på (A och B samtidigt).
@@ -232,22 +271,50 @@ def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01, t
     andel_bada_sjuk = co_sjuk / n_sjuk
     andel_bada_frisk = co_frisk / n_frisk
 
+    # ---- Donator-koll: varje donator är en egen person ----
+    # Vi räknar bara donatorer med minst 20 celler (annars blir procenten
+    # slumpmässig: 0 av 3 celler betyder ingenting).
+    def donator_data(don_id, minsta):
+        """Donatornummer för varje cell + vilka donatorer som har nog många celler."""
+        _, kod, antal = np.unique(don_id, return_inverse=True, return_counts=True)
+        return kod, antal >= minsta, antal
+
+    def andel_per_donator(bada, kod, antal):
+        """Andel celler med båda generna på, för varje donator."""
+        summa = np.bincount(kod, weights=bada.astype(float), minlength=len(antal))
+        return summa / np.maximum(antal, 1)
+
+    kod_s, bra_s, antal_s = donator_data(
+        adata.obs.loc[sjuk, "donor_id"].astype(str).to_numpy(), minsta_donatorceller)
+    kod_f, bra_f, antal_f = donator_data(
+        adata.obs.loc[frisk, "donor_id"].astype(str).to_numpy(), minsta_donatorceller)
+
     namn = adata.var["symbol"].to_numpy()[kandidater]
     rader = []
     for i in range(len(kandidater)):
         for j in range(i + 1, len(kandidater)):
             # Båda på i en rimlig andel cancerceller, och nästan aldrig i frisk.
-            if andel_bada_sjuk[i, j] >= 0.05 and andel_bada_frisk[i, j] <= max_bada_frisk:
-                rader.append({
-                    "gen_A": namn[i],
-                    "gen_B": namn[j],
-                    "sjuka_celler_bada_%": round(100 * andel_bada_sjuk[i, j], 1),
-                    "friska_celler_bada_%": round(100 * andel_bada_frisk[i, j], 2),
-                    "sjuka_celler_A_%": round(100 * andel_sjuk[kandidater[i]], 1),
-                    "sjuka_celler_B_%": round(100 * andel_sjuk[kandidater[j]], 1),
-                    "friska_celler_A_%": round(100 * andel_frisk[kandidater[i]], 1),
-                    "friska_celler_B_%": round(100 * andel_frisk[kandidater[j]], 1),
-                })
+            if andel_bada_sjuk[i, j] < 0.05 or andel_bada_frisk[i, j] > max_bada_frisk:
+                continue
+
+            # Donator-koll: alla cancordonatorer ska ha paret, ingen frisk donator.
+            bada_s = np.asarray(B_s[:, i].multiply(B_s[:, j]).todense()).ravel()
+            d_s = andel_per_donator(bada_s, kod_s, antal_s)[bra_s]
+            if len(d_s) == 0 or (d_s < krav_cancordonator).any():
+                continue
+            bada_f = np.asarray(B_f[:, i].multiply(B_f[:, j]).todense()).ravel()
+            d_f = andel_per_donator(bada_f, kod_f, antal_f)[bra_f]
+            if len(d_f) and (d_f > max_friskdonator).any():
+                continue
+
+            rader.append({
+                "gen_A": namn[i],
+                "gen_B": namn[j],
+                "sjuka_celler_bada_%": round(100 * andel_bada_sjuk[i, j], 1),
+                "friska_celler_bada_%": round(100 * andel_bada_frisk[i, j], 2),
+                "minsta_cancordonator_%": round(100 * d_s.min(), 1),
+                "hogsta_friskdonator_%": round(100 * d_f.max(), 1) if len(d_f) else 0.0,
+            })
 
     tabell = pd.DataFrame(rader)
     if tabell.empty:
@@ -270,7 +337,11 @@ def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01, t
 
     print(f"Krav: varje gen på i >= {100*min_sjuk:.0f}% av cancercellerna och <= {100*max_frisk:.0f}% av friska.")
     print(f"Båda på samtidigt i <= {100*max_bada_frisk:.1f}% av friska celler.")
-    print(f"Antal kandidatgener: {len(kandidater)}. Antal godkända genpar: {len(tabell)}.\n")
+    print(f"Donatorkrav: alla cancordonatorer (>= {minsta_donatorceller} celler) har paret i "
+          f">= {100*krav_cancordonator:.0f}% av sina celler, och ingen frisk donator har det i "
+          f"> {100*max_friskdonator:.0f}%.")
+    print(f"Antal kandidatgener: {antal_alla} (de {len(kandidater)} starkaste testas som par). "
+          f"Antal godkända genpar: {len(tabell)}.\n")
     return pd.DataFrame(valda).reset_index(drop=True)
 
 
@@ -279,7 +350,8 @@ print("TOPP 5 AND-GATES (genpar som är på i cancerceller men nästan aldrig i 
 if and_gates.empty:
     print("  Inga genpar hittades.")
 else:
-    print(and_gates[["gen_A", "gen_B", "sjuka_celler_bada_%", "friska_celler_bada_%"]]
+    print(and_gates[["gen_A", "gen_B", "sjuka_celler_bada_%", "friska_celler_bada_%",
+                     "minsta_cancordonator_%", "hogsta_friskdonator_%"]]
           .to_string(index=False, float_format=lambda x: f"{x:.2f}"))
 
 
@@ -424,7 +496,9 @@ if not and_gates.empty:
     for _, rad in and_gates.iterrows():
         print(f"   {rad['gen_A']} + {rad['gen_B']}: "
               f"{rad['sjuka_celler_bada_%']:.1f}% av cancercellerna / "
-              f"{rad['friska_celler_bada_%']:.2f}% av friska cellerna")
+              f"{rad['friska_celler_bada_%']:.2f}% av friska cellerna "
+              f"(sämsta cancordonator {rad['minsta_cancordonator_%']:.1f}%, "
+              f"värsta friskdonator {rad['hogsta_friskdonator_%']:.1f}%)")
 print(f"Optimal Transport: Wasserstein-avstånd W2 = {W2:.2f}")
 print("Filer sparade: roll_kontakt_v02_karta.png, roll_kontakt_v02_forflyttning.png, ...")
 print("=" * 64)
