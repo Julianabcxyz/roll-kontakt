@@ -1,10 +1,18 @@
 @echo off
 setlocal
-set "RK=%~dp0index.html"
-for %%E in ("%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" "%ProgramFiles%\Google\Chrome\Application\chrome.exe") do (
-  if exist "%%~E" (
-    start "" "%%~E" --app="file:///%RK:\=/%" --start-maximized
-    exit /b
+set "RK=%~dp0RollKontakt.exe"
+if not exist "%RK%" (
+  where pwsh.exe >nul 2>&1
+  if errorlevel 1 (
+    powershell.exe -NoProfile -File "%~dp0desktop\build.ps1"
+  ) else (
+    pwsh.exe -NoProfile -File "%~dp0desktop\build.ps1"
   )
 )
-start "" "%RK%"
+if not exist "%RK%" (
+  echo Kunde inte bygga programmet. Hamta RollKontakt.exe fran GitHub Releases.
+  echo https://github.com/Julianabcxyz/roll-kontakt/releases/tag/v0.7.0-alpha
+  pause
+  exit /b 1
+)
+start "" /max "%RK%"

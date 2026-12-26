@@ -1,14 +1,29 @@
-# Roll & Kontakt 0.6
+# Roll & Kontakt 0.7 alpha
 
-Lokal forskningsapp för att jämföra RNA i hudprover. Välj två prov, sök efter en gen och undersök skillnaderna mellan personer. Inga konton, abonnemang eller fjärrtjänster behövs för att använda appen.
+**Ändras resultatet om en person tas bort?** Jämför RNA i två hudprover från samma person. Se hur skillnaden varierar i hela gruppen och exportera uträkningen. Appen körs lokalt utan konto, abonnemang eller nätanslutning.
 
-**Windows** — packa upp hela repot och dubbelklicka på **Starta.cmd**. På andra system öppnar du **index.html** med mappen **app** bredvid. F1 eller ? visar manualen. Tryck / för att söka. CSV-exporten följer ditt urval.
+[Hämta RollKontakt.exe för Windows](https://github.com/Julianabcxyz/roll-kontakt/releases/download/v0.7.0-alpha/RollKontakt.exe) · [Rapport och räkneexempel](RAPPORT_v07.md) · [Versionssida](https://github.com/Julianabcxyz/roll-kontakt/releases/tag/v0.7.0-alpha)
+
+Windows-appen använder Windows Forms och .NET Framework 4.8. Data och diagram följer med i en enda fil. Programmet är osignerat och Windows kan därför visa en varning. Den som föredrar att granska koden kan bygga själv enligt instruktionerna nedan.
+
+![Windows-appen med cellkarta, matris, provjämförelse och genlista](docs/windows.png)
+
+## Prova på en minut
+
+1. Dubbelklicka på **RollKontakt.exe**. Låt **Samma person** vara markerat i första studien.
+2. Tryck **Ctrl+R**. För **EPCAM + CDH3** är andelen celler med båda RNA-signalerna högre i tumörprovet hos alla sju personer.
+3. Stäng analysfönstret. Tryck **/**, sök efter **BGN** och dubbelklicka på **BGN + DMD**. Läs sista kolumnen. Om P2 utelämnas byter gruppens median tecken.
+4. Tryck **F1** för svensk hjälp. **Ctrl+O** öppnar en lokal fil med parade antal. Prova med [EPCAM-CDH3.csv](docs/EPCAM-CDH3.csv) eller [BGN-DMD.csv](docs/BGN-DMD.csv). Hämta råfilen från GitHub. [Se format och begränsningar](RAPPORT_v07.md#egna-filer).
+
+**Webbversion 0.6** finns kvar för andra system. Öppna **index.html** med mappen **app** bredvid. Känslighetsanalys och filimport finns i Windows-versionen.
+
+## Läs diagrammen
 
 På datorn har den ljusa arbetsytan en roterbar 3D-vy till vänster och två diagram till höger. Välj en punkt i **Prov A × B** för att markera motsvarande rad i genlistan. Finns en cellkarta växlar den till **Genpar** och markerar celler med båda RNA-signalerna. I övriga urval visar 3D-vyn en punkt per gen eller genpar baserat på provvärden.
 
 **Startvyn jämför normal hud (A) med tumör (B) från samma person.** För EPCAM + CDH3 hos P1 är andelarna 1,33 % och 5,92 %. Skillnaden A − B är −4,59 procentenheter. Vid jämförelser av olika provtyper har CSV-exporten därför omvänt tecken mot version 0.5 för samma provpar. Kontrollera kolumnerna `Typ_A` och `Typ_B` när du jämför filer.
 
-Appen visar bearbetade data från öppna forskningsstudier. Den är inte validerad för diagnos, prognos eller behandlingsval. Läs [arbetsrapporten för 0.6](RAPPORT_v06.md), [datakällorna för 0.5](RAPPORT_v05.md) och [underlaget för 0.4](RAPPORT_v04.md).
+Appen visar bearbetade data från öppna forskningsstudier. Den är inte validerad för diagnos, prognos eller behandlingsval. Läs [arbetsrapporten för 0.7](RAPPORT_v07.md), [arbetsrapporten för 0.6](RAPPORT_v06.md), [datakällorna för 0.5](RAPPORT_v05.md) och [underlaget för 0.4](RAPPORT_v04.md).
 
 ## Välj underlag
 
@@ -23,11 +38,23 @@ Enstaka geners uttryck i hel vävnad och andelen celler med två RNA-signaler ha
 
 ## Projektstruktur
 
-- [app](app/) innehåller gränssnitt och byggskript. `data.js` innehåller provtabeller och `projection-data.js` innehåller tre färdigberäknade kartor.
+- [desktop](desktop/) innehåller Windows-programmet, analysen i [Alpha.cs](desktop/Alpha.cs) och byggskriptet.
+- [app](app/) innehåller webbgränssnitt och byggskript. `data.js` innehåller provtabeller och `projection-data.js` innehåller tre färdigberäknade kartor.
 - [motor](motor/) innehåller analys och datainläsning för v0.4–0.6.
 - [resultat_v04](resultat_v04/) innehåller sparade resultat, även tilläggen för v0.5, för att befintliga sökvägar ska fungera.
 - [tests](tests/) kontrollerar datakopplingar och användargränssnitt.
 - Skripten v0.1–0.3 och den äldre [anteckningsboken](roll_kontakt_v03.ipynb) ligger kvar i roten för befintliga länkar och GitHub-kontroller. Verktygen i tools behövs inte för appen.
+
+## Bygg Windows-appen
+
+Packa upp källkoden och kör **Starta.cmd**. Den startar befintlig EXE eller bygger en om filen saknas. För en ny version efter kod- eller dataändringar, stäng programmet och kör följande i PowerShell från projektroten. Bygget använder den lokala C#-kompilatorn i .NET Framework. Använd powershell.exe i stället för pwsh om du använder Windows PowerShell 5.1.
+
+~~~powershell
+pwsh -NoProfile -File ./desktop/build.ps1
+pwsh -NoProfile -File ./tests/desktop.ps1 -Ui
+~~~
+
+Gränssnittstestet kräver ett Windows-skrivbord. Utelämna flaggan `-Ui` för att bara testa beräkningar och data i Windows-versionen.
 
 ## Bygg från tabellerna
 
@@ -38,7 +65,7 @@ python app/build.py
 python -m unittest discover -s tests -v
 ~~~
 
-Gränssnittstestet körs med Node, Playwright och Edge genom `node tests/ui.cjs`. BROWSER_CHANNEL kan ange en annan installerad Chromium-kanal. GitHubs äldre arbetsflöde testar enbart äldre skript och anteckningsboken.
+Webbversionens gränssnittstest körs med Node, Playwright och Edge genom `node tests/ui.cjs`. BROWSER_CHANNEL kan ange en annan installerad Chromium-kanal. GitHubs äldre arbetsflöde testar enbart äldre skript och anteckningsboken.
 
 ## Återskapa analyserna
 

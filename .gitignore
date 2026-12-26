@@ -20,3 +20,6 @@ resultat_v04/*.html
 .env
 .venv/
 node_modules/
+
+# Built locally or distributed through GitHub Releases.
+/RollKontakt.exe
