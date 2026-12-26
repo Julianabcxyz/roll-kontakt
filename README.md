@@ -3,50 +3,88 @@
 Öppen källkod för en biologisk fysikmotor: vi simulerar hur sjuka celler kan
 föras tillbaka till ett friskt tillstånd – innan någon rör ett provrör.
 
-**Version 0.1 (Proof of Concept)** är beviset att kedjan fungerar hela vägen:
+Allt körs gratis i Google Colab eller Kaggle. Ingen data laddas ner manuellt.
+Ingen betalprogramvara används.
 
-1. Laddar ner öppet single-cell-data (friska + sjuka celler) direkt via kod.
-2. Städar och normaliserar datan.
-3. Letar **AND-gates** (”polis-logik”): två gener som är på i sjuka celler men
-   nästan aldrig i friska. Ett läkemedel ska bara träffa celler som har både
-   ”rånarluva och pistol”.
-4. Gör en 2D-karta (UMAP) med friska celler i blått och sjuka i rött.
-5. Räknar med **Optimal Transport** (POT) ut den billigaste matematiska vägen
-   som knuffar sjuka celler tillbaka mot friskt tillstånd, och ritar vägen som
-   pilar.
+## Versioner
 
-## Kör det själv (0 kr, inget att installera)
+| Version | Data | Vad den visar |
+|---|---|---|
+| v0.1 | Bukspottkörtel, frisk + typ 2-diabetes (E-MTAB-5061, EBI) | Att hela kedjan fungerar: data → AND-gates → UMAP → Optimal Transport |
+| **v0.2** | **Hud, frisk vävnad + basalcellscancer (CZ CELLxGENE)** | **Samma kedja på riktig cancer, och bara celler av samma celltyp** |
+
+## Version 0.2 – riktig cancer (kör den här)
+
+**Fil:** `roll_kontakt_v02.py`
 
 1. Öppna en ny notebook i [Google Colab](https://colab.research.google.com/).
-2. Öppna `roll_kontakt_v01.py` här i repot och kopiera hela innehållet.
-3. Klistra in i en cell (eller dela upp vid varje `# CELL`-rad i egna celler).
-4. Klicka Kör. Allt laddas ner automatiskt. Tar under 2 minuter på gratis-CPU.
+2. Kopiera hela innehållet i `roll_kontakt_v02.py`.
+3. Klistra in i en cell (eller dela upp vid varje `# CELL`-rad).
+4. Klicka Kör. Tar ca 1,5–2 minuter på gratis-CPU.
 
-Resultatet blir tre bilder (`roll_kontakt_v01_karta.png`,
-`roll_kontakt_v01_forflyttning.png`, `roll_kontakt_v01_and_gates.png`) och en
-sammanfattning i utskriften.
+### Datan
 
-## Datan
+CZ CELLxGENE Discover, dataset `14363b6e-3428-45b0-8704-10fd5d6316df`
+(”Epithelial bcc and normal_scRNAseq”, PNAS 2023, doi:10.1073/pnas.2313326120).
+9841 celler från hud: 7101 friska och 2740 cancerceller (basalcellscancer).
 
-E-MTAB-5061 (Segerstolpe et al., *Cell Metabolism* 2016) från EBI Single Cell
-Expression Atlas. Enkla celler från bukspottkörteln (öarna) från friska
-personer och personer med typ 2-diabetes. Öppen forskningsdata.
+Skriptet väljer automatiskt den celltyp som finns i båda grupperna med flest
+cancerceller: **hårfollikel-keratinocyter** (4793 friska, 2235 cancerceller).
+Då jämförs samma sorts celler med varandra, inte äpplen med päron.
 
-> Diabetes är ”beviset” i v0.1 eftersom datasetet är öppet, litet och har både
-> friska och sjuka celler i samma studie. Motorn är densamma för cancer; då
-> byter vi bara dataset.
+### Vad skriptet gör
 
-## Vad en testkörning gav
+1. Laddar ner h5ad-filen från CELLxGENE (~93 MB) och tar räkningarna ur `.raw`.
+2. Städar, normaliserar och log-transformerar.
+3. Letar **AND-gates** (”polis-logik”): två gener som är på i cancerceller men
+   nästan aldrig i friska celler. Ett läkemedel ska bara träffa celler som har
+   både ”rånarluva och pistol”.
+4. Gör en 2D-karta (UMAP) med friska celler i blått och cancerceller i rött.
+5. Räknar med **Optimal Transport** (POT) ut den billigaste vägen som knuffar
+   cancerceller tillbaka mot friskt tillstånd, och ritar vägen som pilar.
 
-- 2911 celler: 1594 friska, 1317 sjuka.
-- Nedladdning ca 35 s, inläsning ca 5 s, resten några sekunder.
-- 5 AND-gates, t.ex. `RPS26P4 + MICOS10P3` (11,0 % av sjuka cellerna,
-  0,00 % av friska) och `TNC + CYP4F11` (7,9 % / 0,88 %).
-- Wasserstein-avstånd (hur långt det är mellan sjukt och friskt tillstånd):
-  15,66.
+### Resultat från en testkörning
 
-Ingen gen var bokstavligt 0 % i friska celler, därför kräver koden ”högst 1 %
+- 7028 celler: 4793 friska, 2235 cancerceller.
+- 5 AND-gates (andel celler med BÅDA generna på):
+
+  | Genpar | Cancerceller | Friska celler |
+  |---|---|---|
+  | SPON2 + EDIL3 | 55,3 % | 0,38 % |
+  | IGKC + PTCH1 | 43,6 % | 0,15 % |
+  | CD24 + LMO3 | 33,4 % | 0,04 % |
+  | VCAN + PTCH2 | 30,6 % | 0,52 % |
+  | TAGLN + MYLK | 30,5 % | 0,96 % |
+
+- Wasserstein-avstånd (hur långt det är mellan cancertillstånd och friskt
+  tillstånd): 18,56.
+- Tre bilder sparas: `roll_kontakt_v02_karta.png`,
+  `roll_kontakt_v02_forflyttning.png`, `roll_kontakt_v02_and_gates.png`.
+
+Bra att veta: PTCH1 och PTCH2 är kända gener i Hedgehog-signalvägen, som är
+kopplad till basalcellscancer. Att de dyker upp är ett gott tecken.
+
+Ingen gen är bokstavligt 0 % i friska celler. Därför kräver koden ”högst 1 %
 av friska celler har båda generna på” och rangordnar efter störst skillnad.
+
+## Version 0.1 – beviset
+
+**Fil:** `roll_kontakt_v01.py`. Samma upplägg, men med bukspottkörteldata
+(E-MTAB-5061, EBI) från friska personer och personer med typ 2-diabetes.
+2911 celler, 5 AND-gates, Wasserstein-avstånd 15,66.
+
+## Verktygen vi använder (och varför)
+
+| Verktyg | Vad det gör hos oss |
+|---|---|
+| Scanpy / scverse | Läser celler, städar, normaliserar, bygger UMAP |
+| POT (Python Optimal Transport) | Räknar ut pilarna: billigaste vägen från sjuk till frisk |
+| CZ CELLxGENE Discover | Öppen data: friska celler och cancerceller i samma fil |
+| Google Colab / Kaggle | Gratis datorer (CPU nu, GPU när modellerna blir tyngre) |
+
+Nästa lager (inte inbyggt än): färdigtränade modeller som Geneformer/scGPT
+(Hugging Face), proteiner på cellytan (Human Protein Atlas) och fler
+cancertyper (GDC/TCGA).
 
 ## Så hålls GitHub uppdaterat
 
@@ -57,8 +95,8 @@ av friska celler har båda generna på” och rangordnar efter störst skillnad.
   gör den inget. Loggen hamnar i `.autopush.log`. Om en timme misslyckas
   (t.ex. offline) ligger ändringen kvar och skickas nästa timme.
 - Dessutom körs en automatisk kontroll på GitHub varje timme
-  (`.github/workflows/hourly-check.yml`) som kollar att skriptet fortfarande
-  är giltig Python och att inga `TODO` finns kvar.
+  (`.github/workflows/hourly-check.yml`) som kollar att skripten är giltig
+  Python och att inga `TODO` finns kvar.
 
 ### Sätta upp tim-pushen på en ny dator
 
@@ -79,15 +117,15 @@ av stängs inte igen – nästa gång den kör skickas allt som ligger kvar. Om 
 fil har ändrats på både datorn och GitHub samtidigt kan den inte lösa det
 själv: då står `FEL` i `.autopush.log` och en människa får lösa konflikten.
 
-## Nästa steg (v0.2)
+## Nästa steg (v0.3)
 
-1. Byt till ett riktigt cancerdataset med frisk vävnad och tumör från samma
-   patient (t.ex. från CELLxGENE).
-2. Jämför bara celler av samma typ, så AND-gates inte bara speglar att olika
-   celltyper blandas.
-3. Ge varje AND-gate en poäng och visa topp 5 i en tabell.
-4. Optimal Transport per celltyp + genomsnittlig pillängd.
-5. En kommandorad: `python run.py --data cancer`.
+1. Fler cancertyper (t.ex. bröstcancer och tjocktarmscancer) med samma kod.
+2. Kolla AND-gates mot Human Protein Atlas: sitter proteinerna på cellytan?
+   Bara ytprotein kan nås av ett läkemedel.
+3. Förfina OT: mät hur långt varje celltyp flyttas och jämför med en
+   slumpsimulering (kontroll).
+4. Testa en färdigtränad modell (Geneformer/scGPT) för att föreslå vilka
+   gener som styr pilarna.
 
 ## Licens
 
