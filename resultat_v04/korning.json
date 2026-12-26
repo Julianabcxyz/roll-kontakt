@@ -1,0 +1,50 @@
+{
+  "tid_UTC": "2026-12-26T15:13:37.079277+00:00",
+  "version": "0.4",
+  "python": "3.14.6",
+  "numpy": "2.5.0",
+  "scipy": "1.18.0",
+  "h5py": "3.16.0",
+  "v03_git": "31a7256997dfa91f3424870ddff0c9979a5eeb8c",
+  "hud": {
+    "sha256": "9e1ae6f56546d72fe57405f6f946b1c71dc61119756d5a5327df41a2310daf76",
+    "url": "https://datasets.cellxgene.cziscience.com/0f8c8bcc-5554-4a92-bce4-de26b7285b63.h5ad"
+  },
+  "HPA": {
+    "url": "https://www.proteinatlas.org/download/tsv/subcellular_location.tsv.zip",
+    "sha256": "f01de8b4102bc0b8922d40cd036719830d3274392add11ea558229d652af3d08",
+    "tsv_sha256": "c126d09a3cb2963502095c358efab7b86ae3fc03675b443ad673c4c5a7d9bf52",
+    "antal_gener": 13658,
+    "samma_som_26_0": true
+  },
+  "urval": {
+    "celler_BCC": 2235,
+    "celler_normal": 332,
+    "gener_efter_filter": 18638,
+    "kandidatgener": 127,
+    "testade_gener": 80,
+    "fore_donatorkoll": 1987,
+    "donatorer_BCC": 8,
+    "kontrollerade_BCC": 6,
+    "donatorer_normal": 13,
+    "kontrollerade_normal": 6,
+    "efter_donatorkoll": 41
+  },
+  "UniProt": {
+    "url": "https://rest.uniprot.org/uniprotkb/search?query=%28organism_id%3A9606%29+AND+%28reviewed%3Atrue%29+AND+%28xref%3Aensembl-ENSG00000062038+OR+xref%3Aensembl-ENSG00000116977+OR+xref%3Aensembl-ENSG00000119888+OR+xref%3Aensembl-ENSG00000196712%29&format=json&size=100&fields=accession%2Cgene_primary%2Cxref_ensembl%2Cft_topo_dom%2Cft_transmem",
+    "version": "2026_04",
+    "sha256": "cdae6079a99f3ba86fa5905cac759db7720e4fb33322769a5eecb05212d4c00b"
+  },
+  "antal_gener": 30,
+  "saknas_i_HPA": [
+    "DMD",
+    "STIM2",
+    "TSPAN4"
+  ],
+  "antal_PM_gener": 8,
+  "antal_PM_par": 3,
+  "IHC": {
+    "url": "https://www.proteinatlas.org/download/tsv/normal_ihc_data.tsv.zip",
+    "sha256": "d53cc1d677892359489528fd9ac733656a23f19106b0c975bd84b61b56d99846"
+  }
+}

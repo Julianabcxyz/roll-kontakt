@@ -12,3 +12,11 @@ roll_kontakt_v01_*.png
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+.ruff_cache/
+resultat_v04/*.html
+*.h5ad
+*.tar.gz
+.env
+.venv/
+node_modules/

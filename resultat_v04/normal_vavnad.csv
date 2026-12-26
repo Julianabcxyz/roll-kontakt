@@ -1,0 +1,448 @@
+﻿Gen_A,Gen_B,Vavnad,IHC_namn,Celltyp,Niva_A,Grad_A,Niva_B,Grad_B,Bada_rapporterade
+EPCAM,LGALS8,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Adrenal gland,Adrenal gland,glandular cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Appendix,Appendix,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Appendix,Appendix,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Appendix,Appendix,enterocytes - Microvilli,Medium,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Appendix,Appendix,germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Appendix,Appendix,glandular cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Appendix,Appendix,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Appendix,Appendix,lymphoid tissue,Saknas,,Low,Approved,Okänt
+EPCAM,LGALS8,Appendix,Appendix,non-germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Breast,Breast,adipocytes,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Breast,Breast,glandular cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Breast,Breast,myoepithelial cells,Low,Enhanced,Low,Approved,Ja
+EPCAM,LGALS8,Bronchus,Bronchus,respiratory epithelial cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Caudate,Caudate,glial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Caudate,Caudate,neuronal cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Cervix,Cervix,glandular cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Cervix,Cervix,squamous epithelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,endothelial cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Colon,Colon,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,glandular cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Colon,Colon,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Duodenum,Duodenum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Duodenum,Duodenum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Duodenum,Duodenum,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Duodenum,Duodenum,glandular cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Duodenum,Duodenum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Duodenum,Duodenum,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Epididymis,Epididymis,glandular cells,High,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Esophagus,Esophagus,squamous epithelial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Fallopian tube,Fallopian tube,glandular cells,High,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Gallbladder,Gallbladder,glandular cells,High,Enhanced,High,Approved,Ja
+EPCAM,LGALS8,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Kidney,Kidney,bowman's capsule,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced,High,Approved,Ej båda
+EPCAM,LGALS8,Kidney,Kidney,cells in tubules,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Kidney,Kidney,collecting ducts,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Kidney,Kidney,distal tubules,Low,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Kidney,Kidney,proximal tubules (cell body),Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Kidney,Kidney,proximal tubules (microvilli),Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Liver,Liver,cholangiocytes,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Liver,Liver,hepatocytes,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Lung,Lung,alveolar cells,Saknas,,Not detected,Approved,Okänt
+EPCAM,LGALS8,Lung,Lung,alveolar cells type I,Low,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Lung,Lung,alveolar cells type II,Low,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Lung,Lung,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Lung,Lung,macrophages,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Lymph node,Lymph node,germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Lymph node,Lymph node,non-germinal center cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Nasopharynx,Nasopharynx,respiratory epithelial cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Ovary,Ovary,follicle cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Pancreas,Pancreas,exocrine glandular cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Parathyroid gland,Parathyroid gland,glandular cells,High,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Placenta,Placenta,decidual cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Placenta,Placenta,trophoblastic cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Prostate,Prostate,glandular cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Rectum,Rectum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,glandular cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Rectum,Rectum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Rectum,Rectum,peripheral nerve/ganglion,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Salivary gland,Salivary gland,glandular cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Seminal vesicle,Seminal vesicle,glandular cells,High,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Skin,Skin 1,Langerhans,Saknas,,Not detected,Approved,Okänt
+EPCAM,LGALS8,Skin,Skin 1,cells in basal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,cells in granular layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,extracellular matrix,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,fibroblasts,Saknas,,Not detected,Approved,Okänt
+EPCAM,LGALS8,Skin,Skin 1,fibrohistiocytic cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,hair follicles,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,keratinocytes,Saknas,,Not detected,Approved,Okänt
+EPCAM,LGALS8,Skin,Skin 1,langerhans cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,lymphocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 1,melanocytes,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Skin,Skin 1,vascular mural cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,cells in basal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,cells in granular layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,cells in spinous layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,epidermal cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Skin,Skin 2,extracellular matrix,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,fibrohistiocytic cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,langerhans cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,lymphocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,melanocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Skin,Skin 2,vascular mural cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,glandular cells,Saknas,,Medium,Approved,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Small intestine,Small intestine,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Soft tissue,Soft tissue 2,chondrocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,LGALS8,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Spleen,Spleen,cells in red pulp,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Spleen,Spleen,cells in white pulp,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Stomach,Stomach 1,glandular cells,Not detected,Enhanced,High,Approved,Ej båda
+EPCAM,LGALS8,Stomach,Stomach 2,glandular cells,Not detected,Enhanced,High,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,Leydig cells,Not detected,Enhanced,High,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,elongated or late spermatids,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,pachytene spermatocytes,Medium,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,peritubular cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,preleptotene spermatocytes,Low,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,round or early spermatids,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,sertoli cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Testis,Testis,spermatogonia cells,Not detected,Enhanced,Not detected,Approved,Ej båda
+EPCAM,LGALS8,Thyroid gland,Thyroid gland,glandular cells,Medium,Enhanced,Medium,Approved,Ja
+EPCAM,LGALS8,Tonsil,Tonsil,germinal center cells,Not detected,Enhanced,Low,Approved,Ej båda
+EPCAM,LGALS8,Tonsil,Tonsil,non-germinal center cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Tonsil,Tonsil,squamous epithelial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,LGALS8,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced,Medium,Approved,Ej båda
+EPCAM,NF1,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Adrenal gland,Adrenal gland,glandular cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Appendix,Appendix,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Appendix,Appendix,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Appendix,Appendix,enterocytes - Microvilli,Medium,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Appendix,Appendix,germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Appendix,Appendix,glandular cells,Saknas,,Medium,Uncertain,Okänt
+EPCAM,NF1,Appendix,Appendix,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Appendix,Appendix,lymphoid tissue,Saknas,,Medium,Uncertain,Okänt
+EPCAM,NF1,Appendix,Appendix,non-germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Breast,Breast,adipocytes,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Breast,Breast,glandular cells,Low,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Breast,Breast,myoepithelial cells,Low,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Bronchus,Bronchus,respiratory epithelial cells,Low,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Caudate,Caudate,glial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Caudate,Caudate,neuronal cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Cervix,Cervix,glandular cells,Low,Enhanced,Medium,Uncertain,Ja
+EPCAM,NF1,Cervix,Cervix,squamous epithelial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Colon,Colon,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,endothelial cells,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Colon,Colon,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,glandular cells,Saknas,,Medium,Uncertain,Okänt
+EPCAM,NF1,Colon,Colon,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Duodenum,Duodenum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Duodenum,Duodenum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Duodenum,Duodenum,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Duodenum,Duodenum,glandular cells,Saknas,,High,Uncertain,Okänt
+EPCAM,NF1,Duodenum,Duodenum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Duodenum,Duodenum,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Epididymis,Epididymis,glandular cells,High,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Esophagus,Esophagus,squamous epithelial cells,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Fallopian tube,Fallopian tube,glandular cells,High,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Gallbladder,Gallbladder,glandular cells,High,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Kidney,Kidney,bowman's capsule,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Kidney,Kidney,cells in tubules,Saknas,,High,Uncertain,Okänt
+EPCAM,NF1,Kidney,Kidney,collecting ducts,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Kidney,Kidney,distal tubules,Low,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Kidney,Kidney,proximal tubules (cell body),Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Kidney,Kidney,proximal tubules (microvilli),Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Liver,Liver,cholangiocytes,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Liver,Liver,hepatocytes,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Lung,Lung,alveolar cells,Saknas,,Not detected,Uncertain,Okänt
+EPCAM,NF1,Lung,Lung,alveolar cells type I,Low,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Lung,Lung,alveolar cells type II,Low,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Lung,Lung,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Lung,Lung,macrophages,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Lymph node,Lymph node,germinal center cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Lymph node,Lymph node,non-germinal center cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Nasopharynx,Nasopharynx,respiratory epithelial cells,Low,Enhanced,Medium,Uncertain,Ja
+EPCAM,NF1,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Ovary,Ovary,follicle cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Pancreas,Pancreas,exocrine glandular cells,Low,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Parathyroid gland,Parathyroid gland,glandular cells,High,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Placenta,Placenta,decidual cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Placenta,Placenta,trophoblastic cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Prostate,Prostate,glandular cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Rectum,Rectum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,glandular cells,Saknas,,Medium,Uncertain,Okänt
+EPCAM,NF1,Rectum,Rectum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Rectum,Rectum,peripheral nerve/ganglion,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Salivary gland,Salivary gland,glandular cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Seminal vesicle,Seminal vesicle,glandular cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Skin,Skin 1,Langerhans,Saknas,,Not detected,Uncertain,Okänt
+EPCAM,NF1,Skin,Skin 1,cells in basal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,cells in granular layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,extracellular matrix,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,fibroblasts,Saknas,,High,Uncertain,Okänt
+EPCAM,NF1,Skin,Skin 1,fibrohistiocytic cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,hair follicles,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,keratinocytes,Saknas,,Low,Uncertain,Okänt
+EPCAM,NF1,Skin,Skin 1,langerhans cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,lymphocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 1,melanocytes,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Skin,Skin 1,vascular mural cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,cells in basal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,cells in granular layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,cells in spinous layer,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,epidermal cells,Saknas,,Not detected,Uncertain,Okänt
+EPCAM,NF1,Skin,Skin 2,extracellular matrix,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,fibrohistiocytic cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,langerhans cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,lymphocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,melanocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Skin,Skin 2,vascular mural cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Small intestine,Small intestine,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Small intestine,Small intestine,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Small intestine,Small intestine,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Small intestine,Small intestine,glandular cells,Saknas,,High,Uncertain,Okänt
+EPCAM,NF1,Small intestine,Small intestine,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Small intestine,Small intestine,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Soft tissue,Soft tissue 2,chondrocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Spleen,Spleen,cells in red pulp,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Spleen,Spleen,cells in white pulp,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Stomach,Stomach 1,glandular cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Stomach,Stomach 2,glandular cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Testis,Testis,Leydig cells,Not detected,Enhanced,High,Uncertain,Ej båda
+EPCAM,NF1,Testis,Testis,cells in seminiferous ducts,Saknas,,High,Uncertain,Okänt
+EPCAM,NF1,Testis,Testis,elongated or late spermatids,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,pachytene spermatocytes,Medium,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,peritubular cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,preleptotene spermatocytes,Low,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,round or early spermatids,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,sertoli cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Testis,Testis,spermatogonia cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,NF1,Thyroid gland,Thyroid gland,glandular cells,Medium,Enhanced,High,Uncertain,Ja
+EPCAM,NF1,Tonsil,Tonsil,germinal center cells,Not detected,Enhanced,Low,Uncertain,Ej båda
+EPCAM,NF1,Tonsil,Tonsil,non-germinal center cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Tonsil,Tonsil,squamous epithelial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,NF1,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Enhanced,Medium,Uncertain,Ej båda
+EPCAM,NF1,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced,Not detected,Uncertain,Ej båda
+EPCAM,CDH3,Adipose tissue,Adipose tissue,adipocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Adrenal gland,Adrenal gland,glandular cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Appendix,Appendix,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Appendix,Appendix,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Appendix,Appendix,enterocytes - Microvilli,Medium,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Appendix,Appendix,germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Appendix,Appendix,glandular cells,Saknas,,Low,Enhanced,Okänt
+EPCAM,CDH3,Appendix,Appendix,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Appendix,Appendix,lymphoid tissue,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Appendix,Appendix,non-germinal center cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Bone marrow,Bone marrow,hematopoietic cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Breast,Breast,adipocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Breast,Breast,glandular cells,Low,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Breast,Breast,myoepithelial cells,Low,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Bronchus,Bronchus,respiratory epithelial cells,Low,Enhanced,High,Enhanced,Ja
+EPCAM,CDH3,Caudate,Caudate,glial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Caudate,Caudate,neuronal cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebellum,Cerebellum,Purkinje cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebellum,Cerebellum,cells in granular layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebellum,Cerebellum,cells in molecular layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebral cortex,Cerebral cortex,endothelial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebral cortex,Cerebral cortex,glial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebral cortex,Cerebral cortex,neuronal cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cerebral cortex,Cerebral cortex,neuropil,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cervix,Cervix,glandular cells,Low,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Cervix,Cervix,squamous epithelial cells,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Colon,Colon,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,endothelial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Colon,Colon,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,glandular cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Colon,Colon,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Colon,Colon,peripheral nerve/ganglion,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Duodenum,Duodenum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Duodenum,Duodenum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Duodenum,Duodenum,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Duodenum,Duodenum,glandular cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Duodenum,Duodenum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Duodenum,Duodenum,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Endometrium,Endometrium 1,cells in endometrial stroma,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Endometrium,Endometrium 1,glandular cells,Medium,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Endometrium,Endometrium 2,cells in endometrial stroma,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Endometrium,Endometrium 2,glandular cells,Medium,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Epididymis,Epididymis,glandular cells,High,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Esophagus,Esophagus,squamous epithelial cells,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Fallopian tube,Fallopian tube,glandular cells,High,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Gallbladder,Gallbladder,glandular cells,High,Enhanced,Low,Enhanced,Ja
+EPCAM,CDH3,Heart muscle,Heart muscle,cardiomyocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Hippocampus,Hippocampus,glial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Hippocampus,Hippocampus,neuronal cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Kidney,Kidney,bowman's capsule,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Kidney,Kidney,cells in glomeruli,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Kidney,Kidney,collecting ducts,High,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Kidney,Kidney,distal tubules,Low,Enhanced,Medium,Enhanced,Ja
+EPCAM,CDH3,Kidney,Kidney,proximal tubules (cell body),Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Kidney,Kidney,proximal tubules (microvilli),Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Liver,Liver,cholangiocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Liver,Liver,hepatocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Lung,Lung,alveolar cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Lung,Lung,alveolar cells type I,Low,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Lung,Lung,alveolar cells type II,Low,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Lung,Lung,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Lung,Lung,macrophages,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Lymph node,Lymph node,germinal center cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Lymph node,Lymph node,non-germinal center cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Nasopharynx,Nasopharynx,respiratory epithelial cells,Low,Enhanced,High,Enhanced,Ja
+EPCAM,CDH3,Oral mucosa,Oral mucosa,squamous epithelial cells,Not detected,Enhanced,High,Enhanced,Ej båda
+EPCAM,CDH3,Ovary,Ovary,follicle cells,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Ovary,Ovary,ovarian stroma cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Pancreas,Pancreas,exocrine glandular cells,Low,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Pancreas,Pancreas,pancreatic endocrine cells,Low,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Parathyroid gland,Parathyroid gland,glandular cells,High,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Placenta,Placenta,cytotrophoblasts,Saknas,,High,Enhanced,Okänt
+EPCAM,CDH3,Placenta,Placenta,decidual cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Placenta,Placenta,endothelial cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Placenta,Placenta,hofbauer cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Placenta,Placenta,syncytiotrophoblasts - cell body,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Placenta,Placenta,syncytiotrophoblasts - microvilli,Saknas,,Low,Enhanced,Okänt
+EPCAM,CDH3,Placenta,Placenta,trophoblastic cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Prostate,Prostate,glandular cells,Not detected,Enhanced,Low,Enhanced,Ej båda
+EPCAM,CDH3,Rectum,Rectum,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,endothelial cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,enterocytes - Microvilli,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,fibroblasts,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,glandular cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Rectum,Rectum,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,mucosal lymphoid cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Rectum,Rectum,peripheral nerve/ganglion,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Salivary gland,Salivary gland,glandular cells,Not detected,Enhanced,Low,Enhanced,Ej båda
+EPCAM,CDH3,Seminal vesicle,Seminal vesicle,glandular cells,High,Enhanced,Low,Enhanced,Ja
+EPCAM,CDH3,Skeletal muscle,Skeletal muscle,myocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,cells in basal layer,Not detected,Enhanced,High,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,cells in corneal layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,cells in granular layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,cells in spinous layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,eccrine glands,Saknas,,High,Enhanced,Okänt
+EPCAM,CDH3,Skin,Skin 1,endothelial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,extracellular matrix,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,fibrohistiocytic cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,hair follicles,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Skin,Skin 1,langerhans cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,lymphocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,melanocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 1,vascular mural cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,cells in basal layer,Not detected,Enhanced,High,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,cells in corneal layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,cells in granular layer,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,cells in spinous layer,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,endothelial cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,extracellular matrix,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,fibrohistiocytic cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,langerhans cells,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,lymphocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,melanocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Skin,Skin 2,vascular mural cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Small intestine,Small intestine,endocrine cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Small intestine,Small intestine,enterocytes,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Small intestine,Small intestine,enterocytes - Microvilli,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Small intestine,Small intestine,glandular cells,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Small intestine,Small intestine,goblet cells,High,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Small intestine,Small intestine,paneth cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Smooth muscle,Smooth muscle,smooth muscle cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Soft tissue,Soft tissue 1,chondrocytes,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Soft tissue,Soft tissue 1,fibroblasts,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Soft tissue,Soft tissue 1,peripheral nerve,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Soft tissue,Soft tissue 2,chondrocytes,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Soft tissue,Soft tissue 2,fibroblasts,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Soft tissue,Soft tissue 2,peripheral nerve,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Spleen,Spleen,cells in red pulp,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Spleen,Spleen,cells in white pulp,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Stomach,Stomach 1,glandular cells,Not detected,Enhanced,Low,Enhanced,Ej båda
+EPCAM,CDH3,Stomach,Stomach 2,glandular cells,Not detected,Enhanced,Low,Enhanced,Ej båda
+EPCAM,CDH3,Testis,Testis,Leydig cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Testis,Testis,cells in seminiferous ducts,Saknas,,Not detected,Enhanced,Okänt
+EPCAM,CDH3,Testis,Testis,elongated or late spermatids,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,pachytene spermatocytes,Medium,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,peritubular cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,preleptotene spermatocytes,Low,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,round or early spermatids,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,sertoli cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Testis,Testis,spermatogonia cells,Not detected,Enhanced,Saknas,,Okänt
+EPCAM,CDH3,Thyroid gland,Thyroid gland,glandular cells,Medium,Enhanced,Low,Enhanced,Ja
+EPCAM,CDH3,Tonsil,Tonsil,germinal center cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Tonsil,Tonsil,non-germinal center cells,Not detected,Enhanced,Not detected,Enhanced,Ej båda
+EPCAM,CDH3,Tonsil,Tonsil,squamous epithelial cells,Not detected,Enhanced,High,Enhanced,Ej båda
+EPCAM,CDH3,Urinary bladder,Urinary bladder,urothelial cells,Not detected,Enhanced,Medium,Enhanced,Ej båda
+EPCAM,CDH3,Vagina,Vagina,squamous epithelial cells,Not detected,Enhanced,Medium,Enhanced,Ej båda

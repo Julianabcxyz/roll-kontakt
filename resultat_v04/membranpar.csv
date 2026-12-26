@@ -1,0 +1,4 @@
+﻿Gen_A,Gen_B,Ensembl_A,Ensembl_B,BCC_antal,Normal_antal,BCC_pct,Normal_pct,Min_BCC_donator_pct,Max_normal_donator_pct,PM_A,Grad_A,PM_B,Grad_B,Bada_PM,TM_och_utsida_bada
+EPCAM,LGALS8,ENSG00000119888,ENSG00000116977,641,3,28.68,0.904,10.0,3.774,Ja,Supported,Ja,Approved,Ja,Ej belagt
+EPCAM,NF1,ENSG00000119888,ENSG00000196712,539,2,24.116,0.602,10.0,3.333,Ja,Supported,Ja,Supported,Ja,Ej belagt
+EPCAM,CDH3,ENSG00000119888,ENSG00000062038,441,3,19.732,0.904,10.0,3.333,Ja,Supported,Ja,Supported,Ja,Ja

@@ -1,0 +1,163 @@
+﻿Gen_A,Gen_B,Jamforelse,Delgrupp,Donatorer,Celler,Bada,Andel_pct
+EPCAM,LGALS8,ursprung,BCC,8,2235,641,28.68
+EPCAM,LGALS8,ursprung,normal,13,332,3,0.904
+EPCAM,LGALS8,annan_normal,samtliga,24,6769,259,3.826
+EPCAM,LGALS8,annan_normal,samma breda celltyp,14,4461,175,3.923
+EPCAM,LGALS8,annan_normal,nya donatorer,14,6603,258,3.907
+EPCAM,LGALS8,annan_normal_tissue,arm skin,6,1524,14,0.919
+EPCAM,LGALS8,annan_normal_tissue,nose skin,1,1,0,0.0
+EPCAM,LGALS8,annan_normal_tissue,scalp,2,3029,239,7.89
+EPCAM,LGALS8,annan_normal_tissue,skin of abdomen,5,2043,4,0.196
+EPCAM,LGALS8,annan_normal_tissue,skin of cheek,3,93,1,1.075
+EPCAM,LGALS8,annan_normal_tissue,skin of external ear,2,3,0,0.0
+EPCAM,LGALS8,annan_normal_tissue,skin of forehead,4,33,1,3.03
+EPCAM,LGALS8,annan_normal_tissue,skin of temple,1,43,0,0.0
+EPCAM,LGALS8,annan_normal_cell_type,basal cell of epidermis,23,1504,13,0.864
+EPCAM,LGALS8,annan_normal_cell_type,granular cell of epidermis,10,69,11,15.942
+EPCAM,LGALS8,annan_normal_cell_type,hair follicular keratinocyte,14,4461,175,3.923
+EPCAM,LGALS8,annan_normal_cell_type,keratinocyte,12,330,37,11.212
+EPCAM,LGALS8,annan_normal_cell_type,sebocyte,13,405,23,5.679
+EPCAM,LGALS8,annan_normal_donor_id,body_solebordo_S1,1,134,1,0.746
+EPCAM,LGALS8,annan_normal_donor_id,body_solebordo_S2,1,78,1,1.282
+EPCAM,LGALS8,annan_normal_donor_id,body_solebordo_S3,1,429,2,0.466
+EPCAM,LGALS8,annan_normal_donor_id,body_solebordo_S4,1,842,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,body_solebordo_S5,1,560,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC18control,1,594,7,1.178
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC1control,1,213,1,0.469
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC32control,1,60,1,1.667
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC33control,1,76,1,1.316
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC34control,1,371,2,0.539
+EPCAM,LGALS8,annan_normal_donor_id,body_tabib_SC4control,1,210,2,0.952
+EPCAM,LGALS8,annan_normal_donor_id,face_cheek1,1,83,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_cheek3b,1,7,1,14.286
+EPCAM,LGALS8,annan_normal_donor_id,face_cheek4,1,3,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_ear1,1,2,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_ear2,1,1,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_forehead1,1,15,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_forehead3,1,1,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_forehead4,1,15,1,6.667
+EPCAM,LGALS8,annan_normal_donor_id,face_forehead5,1,2,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_nose1,1,1,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,face_temple1,1,43,0,0.0
+EPCAM,LGALS8,annan_normal_donor_id,ife1,1,1233,63,5.109
+EPCAM,LGALS8,annan_normal_donor_id,psu1,1,1796,176,9.8
+EPCAM,LGALS8,undertyp_BCC,Dividing K,6,108,25,23.148
+EPCAM,LGALS8,undertyp_normal,Dividing K,10,42,0,0.0
+EPCAM,LGALS8,undertyp_BCC,IFE spinous K,6,120,11,9.167
+EPCAM,LGALS8,undertyp_normal,IFE spinous K,9,63,0,0.0
+EPCAM,LGALS8,undertyp_BCC,Outer bulb K,8,1276,486,38.088
+EPCAM,LGALS8,undertyp_normal,Outer bulb K,11,51,3,5.882
+EPCAM,LGALS8,undertyp_BCC,Secretory luminal cells,3,3,0,0.0
+EPCAM,LGALS8,undertyp_normal,Secretory luminal cells,3,10,0,0.0
+EPCAM,LGALS8,undertyp_BCC,Transitional K,7,627,110,17.544
+EPCAM,LGALS8,undertyp_normal,Transitional K,13,115,0,0.0
+EPCAM,LGALS8,undertyp_BCC,Upper hair follicle K,7,101,9,8.911
+EPCAM,LGALS8,undertyp_normal,Upper hair follicle K,8,51,0,0.0
+EPCAM,NF1,ursprung,BCC,8,2235,539,24.116
+EPCAM,NF1,ursprung,normal,13,332,2,0.602
+EPCAM,NF1,annan_normal,samtliga,24,6769,245,3.619
+EPCAM,NF1,annan_normal,samma breda celltyp,14,4461,169,3.788
+EPCAM,NF1,annan_normal,nya donatorer,14,6603,244,3.695
+EPCAM,NF1,annan_normal_tissue,arm skin,6,1524,11,0.722
+EPCAM,NF1,annan_normal_tissue,nose skin,1,1,0,0.0
+EPCAM,NF1,annan_normal_tissue,scalp,2,3029,225,7.428
+EPCAM,NF1,annan_normal_tissue,skin of abdomen,5,2043,8,0.392
+EPCAM,NF1,annan_normal_tissue,skin of cheek,3,93,0,0.0
+EPCAM,NF1,annan_normal_tissue,skin of external ear,2,3,0,0.0
+EPCAM,NF1,annan_normal_tissue,skin of forehead,4,33,0,0.0
+EPCAM,NF1,annan_normal_tissue,skin of temple,1,43,1,2.326
+EPCAM,NF1,annan_normal_cell_type,basal cell of epidermis,23,1504,14,0.931
+EPCAM,NF1,annan_normal_cell_type,granular cell of epidermis,10,69,3,4.348
+EPCAM,NF1,annan_normal_cell_type,hair follicular keratinocyte,14,4461,169,3.788
+EPCAM,NF1,annan_normal_cell_type,keratinocyte,12,330,38,11.515
+EPCAM,NF1,annan_normal_cell_type,sebocyte,13,405,21,5.185
+EPCAM,NF1,annan_normal_donor_id,body_solebordo_S1,1,134,1,0.746
+EPCAM,NF1,annan_normal_donor_id,body_solebordo_S2,1,78,0,0.0
+EPCAM,NF1,annan_normal_donor_id,body_solebordo_S3,1,429,2,0.466
+EPCAM,NF1,annan_normal_donor_id,body_solebordo_S4,1,842,2,0.238
+EPCAM,NF1,annan_normal_donor_id,body_solebordo_S5,1,560,3,0.536
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC18control,1,594,4,0.673
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC1control,1,213,2,0.939
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC32control,1,60,1,1.667
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC33control,1,76,2,2.632
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC34control,1,371,2,0.539
+EPCAM,NF1,annan_normal_donor_id,body_tabib_SC4control,1,210,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_cheek1,1,83,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_cheek3b,1,7,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_cheek4,1,3,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_ear1,1,2,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_ear2,1,1,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_forehead1,1,15,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_forehead3,1,1,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_forehead4,1,15,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_forehead5,1,2,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_nose1,1,1,0,0.0
+EPCAM,NF1,annan_normal_donor_id,face_temple1,1,43,1,2.326
+EPCAM,NF1,annan_normal_donor_id,ife1,1,1233,67,5.434
+EPCAM,NF1,annan_normal_donor_id,psu1,1,1796,158,8.797
+EPCAM,NF1,undertyp_BCC,Dividing K,6,108,30,27.778
+EPCAM,NF1,undertyp_normal,Dividing K,10,42,0,0.0
+EPCAM,NF1,undertyp_BCC,IFE spinous K,6,120,12,10.0
+EPCAM,NF1,undertyp_normal,IFE spinous K,9,63,0,0.0
+EPCAM,NF1,undertyp_BCC,Outer bulb K,8,1276,380,29.781
+EPCAM,NF1,undertyp_normal,Outer bulb K,11,51,2,3.922
+EPCAM,NF1,undertyp_BCC,Secretory luminal cells,3,3,1,33.333
+EPCAM,NF1,undertyp_normal,Secretory luminal cells,3,10,0,0.0
+EPCAM,NF1,undertyp_BCC,Transitional K,7,627,109,17.384
+EPCAM,NF1,undertyp_normal,Transitional K,13,115,0,0.0
+EPCAM,NF1,undertyp_BCC,Upper hair follicle K,7,101,7,6.931
+EPCAM,NF1,undertyp_normal,Upper hair follicle K,8,51,0,0.0
+EPCAM,CDH3,ursprung,BCC,8,2235,441,19.732
+EPCAM,CDH3,ursprung,normal,13,332,3,0.904
+EPCAM,CDH3,annan_normal,samtliga,24,6769,166,2.452
+EPCAM,CDH3,annan_normal,samma breda celltyp,14,4461,122,2.735
+EPCAM,CDH3,annan_normal,nya donatorer,14,6603,164,2.484
+EPCAM,CDH3,annan_normal_tissue,arm skin,6,1524,9,0.591
+EPCAM,CDH3,annan_normal_tissue,nose skin,1,1,0,0.0
+EPCAM,CDH3,annan_normal_tissue,scalp,2,3029,150,4.952
+EPCAM,CDH3,annan_normal_tissue,skin of abdomen,5,2043,5,0.245
+EPCAM,CDH3,annan_normal_tissue,skin of cheek,3,93,0,0.0
+EPCAM,CDH3,annan_normal_tissue,skin of external ear,2,3,0,0.0
+EPCAM,CDH3,annan_normal_tissue,skin of forehead,4,33,0,0.0
+EPCAM,CDH3,annan_normal_tissue,skin of temple,1,43,2,4.651
+EPCAM,CDH3,annan_normal_cell_type,basal cell of epidermis,23,1504,11,0.731
+EPCAM,CDH3,annan_normal_cell_type,granular cell of epidermis,10,69,0,0.0
+EPCAM,CDH3,annan_normal_cell_type,hair follicular keratinocyte,14,4461,122,2.735
+EPCAM,CDH3,annan_normal_cell_type,keratinocyte,12,330,18,5.455
+EPCAM,CDH3,annan_normal_cell_type,sebocyte,13,405,15,3.704
+EPCAM,CDH3,annan_normal_donor_id,body_solebordo_S1,1,134,1,0.746
+EPCAM,CDH3,annan_normal_donor_id,body_solebordo_S2,1,78,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,body_solebordo_S3,1,429,1,0.233
+EPCAM,CDH3,annan_normal_donor_id,body_solebordo_S4,1,842,3,0.356
+EPCAM,CDH3,annan_normal_donor_id,body_solebordo_S5,1,560,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC18control,1,594,6,1.01
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC1control,1,213,1,0.469
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC32control,1,60,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC33control,1,76,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC34control,1,371,1,0.27
+EPCAM,CDH3,annan_normal_donor_id,body_tabib_SC4control,1,210,1,0.476
+EPCAM,CDH3,annan_normal_donor_id,face_cheek1,1,83,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_cheek3b,1,7,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_cheek4,1,3,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_ear1,1,2,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_ear2,1,1,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_forehead1,1,15,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_forehead3,1,1,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_forehead4,1,15,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_forehead5,1,2,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_nose1,1,1,0,0.0
+EPCAM,CDH3,annan_normal_donor_id,face_temple1,1,43,2,4.651
+EPCAM,CDH3,annan_normal_donor_id,ife1,1,1233,46,3.731
+EPCAM,CDH3,annan_normal_donor_id,psu1,1,1796,104,5.791
+EPCAM,CDH3,undertyp_BCC,Dividing K,6,108,19,17.593
+EPCAM,CDH3,undertyp_normal,Dividing K,10,42,0,0.0
+EPCAM,CDH3,undertyp_BCC,IFE spinous K,6,120,6,5.0
+EPCAM,CDH3,undertyp_normal,IFE spinous K,9,63,2,3.175
+EPCAM,CDH3,undertyp_BCC,Outer bulb K,8,1276,318,24.922
+EPCAM,CDH3,undertyp_normal,Outer bulb K,11,51,1,1.961
+EPCAM,CDH3,undertyp_BCC,Secretory luminal cells,3,3,1,33.333
+EPCAM,CDH3,undertyp_normal,Secretory luminal cells,3,10,0,0.0
+EPCAM,CDH3,undertyp_BCC,Transitional K,7,627,87,13.876
+EPCAM,CDH3,undertyp_normal,Transitional K,13,115,0,0.0
+EPCAM,CDH3,undertyp_BCC,Upper hair follicle K,7,101,10,9.901
+EPCAM,CDH3,undertyp_normal,Upper hair follicle K,8,51,0,0.0

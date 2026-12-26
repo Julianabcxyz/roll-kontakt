@@ -1,0 +1,14 @@
+[
+  {
+    "sha256": "321aca1cbf380b9431f947f547a025e2eab1a88e7a93f6f01b6cb8195fc746d0",
+    "url": "https://datasets.cellxgene.cziscience.com/75eae05f-4f07-4518-a434-ea0a0d7ac616.h5ad",
+    "doi": "10.1038/s41419-021-03724-6",
+    "dataset": "b796f27e-e191-4f2d-b40c-e6ac58163b4e"
+  },
+  {
+    "sha256": "4705061000bbccf64c0ddb2d3cb186337b0a46042b39e17dd18441d0c60972fe",
+    "url": "https://datasets.cellxgene.cziscience.com/688f626d-bb26-40dd-8465-83022a5b2c5f.h5ad",
+    "doi": "10.1016/j.celrep.2018.09.006",
+    "dataset": "f512b8b6-369d-4a85-a695-116e0806857f"
+  }
+]
