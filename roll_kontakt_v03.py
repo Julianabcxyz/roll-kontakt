@@ -604,12 +604,14 @@ print(f"DOM: genparen är {'RIKTIGA (inte slump)' if genpar_ar_riktiga else 'OS�
 # =====================================================================
 print("""
 SÅ HÄR LÄSER DU RESULTATET
-1. Kontrolltest A (genparen): står det "p < 0.005" betyder det att
-   slumpen aldrig gav lika många genpar på 200 försök. Då är genparen
-   ett riktigt fynd, inte tur.
+1. Kontrolltest A (genparen): står det "p = 0.0050" har slumpen aldrig
+   gett lika många genpar på 200 försök. Det är det lägsta värdet som
+   går att få med 200 försök. Då är genparen ett riktigt fynd, inte tur.
 2. Kontrolltest B (avståndet): kvoten visar hur många gånger längre
    avståndet cancer–frisk är än avståndet mellan två friska halvor.
-   Är kvoten klart större än 1 är cancercellerna ett eget tillstånd.
+   Vi kallar det "klart större" först när kvoten är över 1,5. Två
+   friska halvor kan komma från olika personer, så deras avstånd är
+   också ganska stort (det är bruset).
 3. Topp 5 AND-gates: två gener som är på samtidigt i cancerceller men
    nästan aldrig i friska celler. "Sämsta cancordonator" = lägsta andelen
    hos någon cancerpatient. "Värsta friskdonator" = högsta andelen hos

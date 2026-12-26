@@ -1,60 +1,54 @@
 # Roll & Kontakt
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CapIncInc/roll-kontakt/blob/main/roll_kontakt_v03.ipynb)
+
 Öppen källkod för en biologisk fysikmotor: vi simulerar hur sjuka celler kan
 föras tillbaka till ett friskt tillstånd – innan någon rör ett provrör.
 
 Allt körs gratis i Google Colab eller Kaggle. Ingen data laddas ner manuellt.
 Ingen betalprogramvara används.
 
-| Version | Data | Vad den visar |
-|---|---|---|
-| v0.1 | Bukspottkörtel, frisk + typ 2-diabetes (E-MTAB-5061, EBI) | Att hela kedjan fungerar: data → AND-gates → UMAP → Optimal Transport |
-| **v0.2** | **Hud, frisk vävnad + basalcellscancer (CZ CELLxGENE)** | **Samma kedja på riktig cancer, med rättvis jämförelse** |
+## Kör med ett klick (v0.3 – den senaste)
 
-## Version 0.2 – riktig cancer (kör den här)
+1. Klicka på knappen **Open In Colab** ovan.
+2. Tryck **Run all**. Klart efter ca 3 minuter (varav ca 1 minut är installation
+   av bibliotek första gången). 0 kr.
 
-**Fil:** `roll_kontakt_v02.py`
+I utskriften längst ner står **SÅ HÄR LÄSER DU RESULTATET** – en kort
+läshjälp på enkel svenska.
 
-1. Öppna en ny notebook i [Google Colab](https://colab.research.google.com/).
-2. Kopiera hela innehållet i `roll_kontakt_v02.py`.
-3. Klistra in i en cell (eller dela upp vid varje `# CELL`-rad).
-4. Klicka Kör. Tar ca 2 minuter på gratis-CPU, plus ca 1 minut första gången
-   när biblioteken installeras.
+| Version | Vad den visar |
+|---|---|
+| v0.1 | Att kedjan fungerar: data → AND-gates → karta → pilar (bukspottkörtel, frisk + typ 2-diabetes) |
+| v0.2 | Samma kedja på riktig cancer (hud, basalcellscancer) med rättvis jämförelse |
+| **v0.3** | **Samma som v0.2 + kontrolltest: är genparen och avståndet bättre än slumpen?** |
 
-### Datan
+## Version 0.3 – bevisat, inte slump
 
-CZ CELLxGENE Discover, dataset `14363b6e-3428-45b0-8704-10fd5d6316df`
-(”Epithelial bcc and normal_scRNAseq”, PNAS 2023, doi:10.1073/pnas.2313326120).
-9841 celler från hud: 7101 friska och 2740 cancerceller (basalcellscancer).
+**Filer:** `roll_kontakt_v03.py` (hela skriptet, 12 celler) och
+`roll_kontakt_v03.ipynb` (anteckningsboken för ett klick).
 
-Skriptet gör en **rättvis jämförelse** i tre steg:
+### Kontrolltestet (nytt i v0.3)
 
-1. **Samma celltyp:** hårfollikel-keratinocyter (den celltyp som finns i båda
-   grupperna med flest cancerceller).
-2. **Samma kroppsdel och samma kön:** bara friska celler från ansiktshud
-   (kind, panna, tinning, öra, näsa) och från män, precis som tumörcellerna.
-   Kvar: 332 friska celler och 2235 cancerceller. Då kan inte kön eller
-   kroppsdel förklara skillnaden.
-3. **Donatorkoll:** varje genpar måste fungera i *alla* cancordonatorer
-   (minst 20 celler per donator, minst 10 % av cellerna med båda generna på)
-   och i *ingen* frisk donator (högst 5 %).
+**A. Slumptest för genparen.** Vi blandar etiketter (frisk/cancer) på cellerna
+200 gånger. Då finns ingen riktig cancer, bara brus. Räknar hur många genpar
+som klarar samma krav då.
 
-### Vad skriptet gör
-
-1. Laddar ner h5ad-filen från CELLxGENE (~93 MB) och tar räkningarna ur `.raw`.
-2. Städar, normaliserar och log-transformerar.
-3. Letar **AND-gates** (”polis-logik”): två gener som är på i cancerceller men
-   nästan aldrig i friska celler. Ett läkemedel ska bara träffa celler som har
-   både ”rånarluva och pistol”.
-4. Gör en 2D-karta (UMAP) med friska celler i blått och cancerceller i rött.
-5. Räknar med **Optimal Transport** (POT) ut den billigaste vägen som knuffar
-   cancerceller tillbaka mot friskt tillstånd, och ritar vägen som pilar.
+**B. Avståndstest för Optimal Transport.** Vi jämför lika många celler i båda
+fallen: cancer mot hälften av de friska, och den andra friska halvan mot den
+första. Då syns hur stort "bruset" är.
 
 ### Resultat från en testkörning
 
-- 2567 celler: 332 friska, 2235 cancerceller.
-- 127 kandidatgener, 41 godkända genpar efter donatorkollen.
-- 5 AND-gates:
+- 2567 celler: 332 friska (ansiktshud, män), 2235 cancerceller.
+- **Kontrolltest A:** 1987 godkända genpar i riktig data (41 av dem klarar
+  även donatorkollen). Slumpen gav 0 par i alla 200 försök. **p = 0,0050.**
+  → Genparen är inte slump.
+- **Kontrolltest B:** cancer–frisk 21,45 ± 0,64. Två friska halvor 15,24 ± 0,44.
+  Kvot 1,41. → **Avståndet är OSÄKERT** (vi kräver kvot över 1,5). Två friska
+  halvor kan komma från olika personer, så deras avstånd (bruset) är också
+  stort. Transporten är en lovande riktning, men inte bevisad än.
+- **Topp 5 AND-gates** (samma som v0.2):
 
   | Genpar | Cancerceller | Friska celler | Sämsta cancordonator | Värsta friskdonator |
   |---|---|---|---|---|
@@ -64,34 +58,35 @@ Skriptet gör en **rättvis jämförelse** i tre steg:
   | TFAP2B + GALNT11 | 25,9 % | 0,00 % | 10,0 % | 0,0 % |
   | LRIG3 + BGN | 24,0 % | 0,90 % | 10,0 % | 4,0 % |
 
-- Wasserstein-avstånd (hur långt det är mellan cancertillstånd och friskt
-  tillstånd): 20,96.
-- Tre bilder sparas: `roll_kontakt_v02_karta.png`,
-  `roll_kontakt_v02_forflyttning.png`, `roll_kontakt_v02_and_gates.png`.
+- Tre bilder sparas: `roll_kontakt_v03_karta.png`,
+  `roll_kontakt_v03_forflyttning.png`, `roll_kontakt_v03_and_gates.png`.
 
-Bra att veta: EPCAM, PDGFA och TFAP2B är kända gener i hud och cancer, så det
-är rimliga fynd att undersöka vidare.
+Bra att veta: EPCAM, PDGFA och TFAP2B är kända gener i hud och cancer.
+PTCH1/PTCH2 är kända i Hedgehog-vägen som är kopplad till basalcellscancer.
 
 ### Ärligt förbehåll (läs detta)
 
 - **Ingen donator har både cancerceller och friska celler.** Cancercellerna
-  kommer från andra personer än de friska cellerna. Därför kan personen
-  (arv, ålder, behandling) fortfarande spela in. Donatorkollen minskar risken
-  men tar inte bort den.
+  kommer från andra personer än de friska cellerna.
 - Fynden är **kandidater att undersöka**, inte färdiga läkemedelsmål.
-- Generna mäts som RNA (cellens budskap), inte som protein på cellytan. Ett
-  läkemedel kan bara nå proteiner som sitter på utsidan. Nästa steg är att
-  kolla kandidaterna i Human Protein Atlas.
-- Ingen gen är bokstavligt 0 % i friska celler. Därför kräver koden ”högst
-  1 % av friska celler har båda generna på”.
+- Generna mäts som RNA (cellens budskap), inte som protein på cellytan.
+- Ingen gen är bokstavligt 0 % i friska celler; koden kräver "högst 1 %".
 
-## Version 0.1 – beviset
+### Datan
 
-**Fil:** `roll_kontakt_v01.py`. Samma upplägg, men med bukspottkörteldata
-(E-MTAB-5061, EBI) från friska personer och personer med typ 2-diabetes.
-2911 celler, 5 AND-gates, Wasserstein-avstånd 15,66.
+CZ CELLxGENE Discover, dataset `14363b6e-3428-45b0-8704-10fd5d6316df`
+("Epithelial bcc and normal_scRNAseq", PNAS 2023, doi:10.1073/pnas.2313326120).
+9841 celler från hud. Skriptet behåller samma celltyp (hårfollikel-keratinocyter),
+samma kroppsdel och samma kön som tumören, och kräver att varje genpar håller i
+alla cancordonatorer (≥10 %) och i ingen frisk donator (>5 %).
 
-## Verktygen vi använder (och varför)
+## Äldre versioner
+
+- **v0.2** (`roll_kontakt_v02.py`): samma kedja på hudcancer, före kontrolltestet.
+- **v0.1** (`roll_kontakt_v01.py`): bukspottkörtel, frisk + typ 2-diabetes
+  (E-MTAB-5061, EBI). 2911 celler, W2 = 15,66.
+
+## Verktygen vi använder
 
 | Verktyg | Vad det gör hos oss |
 |---|---|
@@ -100,49 +95,22 @@ Bra att veta: EPCAM, PDGFA och TFAP2B är kända gener i hud och cancer, så det
 | CZ CELLxGENE Discover | Öppen data: friska celler och cancerceller i samma fil |
 | Google Colab / Kaggle | Gratis datorer (CPU nu, GPU när modellerna blir tyngre) |
 
-Nästa lager (inte inbyggt än): färdigtränade modeller som Geneformer/scGPT
-(Hugging Face), proteiner på cellytan (Human Protein Atlas) och fler
-cancertyper (GDC/TCGA).
-
 ## Så hålls GitHub uppdaterat
 
-- **Stora ändringar** (ny version, ny funktion, nytt dataset): sparas direkt
-  här i repot med ett tydligt meddelande och skickas till GitHub.
+- **Stora ändringar**: sparas och skickas direkt till GitHub.
 - **Små ändringar**: `tools/autopush.py` körs varje timme av Schemaläggaren i
-  Windows. Den sparar och skickar bara om något faktiskt har ändrats – annars
-  gör den inget. Loggen hamnar i `.autopush.log`. Om en timme misslyckas
-  (t.ex. offline) ligger ändringen kvar och skickas nästa timme.
-- Dessutom körs en automatisk kontroll på GitHub varje timme
-  (`.github/workflows/hourly-check.yml`) som kollar att skripten är giltig
-  Python och att inga `TODO` finns kvar.
+  Windows (bara om något ändrats; logg i `.autopush.log`). Sätts upp med
+  `tools/setup_hourly.ps1`, tas bort med `schtasks.exe /Delete /TN "RollKontakt autopush" /F`.
+  Körs bara när datorn är på och du är inloggad; missade timmar tas igen nästa gång.
+- **Automatisk kontroll** varje timme på GitHub (`.github/workflows/hourly-check.yml`).
 
-### Sätta upp tim-pushen på en ny dator
+## Nästa steg
 
-Kör i projektmappen (kräver att GitHub CLI är inloggat, `gh auth login`):
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\setup_hourly.ps1
-```
-
-Uppgiften heter `RollKontakt autopush`. Så tar du bort den igen:
-
-```powershell
-schtasks.exe /Delete /TN "RollKontakt autopush" /F
-```
-
-Tim-pushen körs bara när datorn är på och du är inloggad. Timmar då datorn är
-av stängs inte igen – nästa gång den kör skickas allt som ligger kvar. Om samma
-fil har ändrats på både datorn och GitHub samtidigt kan den inte lösa det
-själv: då står `FEL` i `.autopush.log` och en människa får lösa konflikten.
-
-## Nästa steg (v0.3)
-
-1. Fler cancertyper (t.ex. bröstcancer och tjocktarmscancer) med samma kod.
-2. Kolla AND-gates mot Human Protein Atlas: sitter proteinerna på cellytan?
-3. Jämför med en slumpsimulering (kontroll) för att se hur mycket bättre
-   Optimal Transport är än att flytta cellerna på måfå.
-4. Testa en färdigtränad modell (Geneformer/scGPT) för att föreslå vilka
-   gener som styr pilarna.
+1. **Steg 2: upprepa på en till cancerform** (t.ex. bröstcancer) med samma kod.
+2. Göra avståndstestet starkare: räkna transport inom samma donator, så bruset
+   från olika personer försvinner.
+3. Kolla AND-gates mot Human Protein Atlas (sitter proteinet på cellytan?).
+4. Dela upp koden i en gemensam kärna (`rk_core.py`) när fler dataset tillkommer.
 
 ## Licens
 
