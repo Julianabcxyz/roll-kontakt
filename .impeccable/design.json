@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T21:49:09.006176Z",
+  "title": "Design System: Roll & Kontakt",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Marinblå",
+        "canonical": "#0F4C81",
+        "tonalRamp": [
+          "oklch(15.00% 0.10648 250.21)",
+          "oklch(26.43% 0.10648 250.21)",
+          "oklch(37.86% 0.10648 250.21)",
+          "oklch(49.29% 0.10648 250.21)",
+          "oklch(60.71% 0.10648 250.21)",
+          "oklch(72.14% 0.10648 250.21)",
+          "oklch(83.57% 0.10648 250.21)",
+          "oklch(95.00% 0.10648 250.21)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Tangentbordsfokus",
+        "canonical": "#0F649B",
+        "tonalRamp": [
+          "oklch(15.00% 0.11497 244.51)",
+          "oklch(26.43% 0.11497 244.51)",
+          "oklch(37.86% 0.11497 244.51)",
+          "oklch(49.29% 0.11497 244.51)",
+          "oklch(60.71% 0.11497 244.51)",
+          "oklch(72.14% 0.11497 244.51)",
+          "oklch(83.57% 0.11497 244.51)",
+          "oklch(95.00% 0.11497 244.51)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Rad under pekaren",
+        "canonical": "#EAF3FC",
+        "tonalRamp": [
+          "oklch(15.00% 0.01545 247.99)",
+          "oklch(26.43% 0.01545 247.99)",
+          "oklch(37.86% 0.01545 247.99)",
+          "oklch(49.29% 0.01545 247.99)",
+          "oklch(60.71% 0.01545 247.99)",
+          "oklch(72.14% 0.01545 247.99)",
+          "oklch(83.57% 0.01545 247.99)",
+          "oklch(95.00% 0.01545 247.99)"
+        ]
+      },
+      "normal": {
+        "role": "secondary",
+        "displayName": "Normal hud",
+        "canonical": "#2563EB",
+        "tonalRamp": [
+          "oklch(15.00% 0.21521 262.88)",
+          "oklch(26.43% 0.21521 262.88)",
+          "oklch(37.86% 0.21521 262.88)",
+          "oklch(49.29% 0.21521 262.88)",
+          "oklch(60.71% 0.21521 262.88)",
+          "oklch(72.14% 0.21521 262.88)",
+          "oklch(83.57% 0.21521 262.88)",
+          "oklch(95.00% 0.21521 262.88)"
+        ]
+      },
+      "tumour": {
+        "role": "secondary",
+        "displayName": "Tumörprov",
+        "canonical": "#D97706",
+        "tonalRamp": [
+          "oklch(15.00% 0.15742 58.32)",
+          "oklch(26.43% 0.15742 58.32)",
+          "oklch(37.86% 0.15742 58.32)",
+          "oklch(49.29% 0.15742 58.32)",
+          "oklch(60.71% 0.15742 58.32)",
+          "oklch(72.14% 0.15742 58.32)",
+          "oklch(83.57% 0.15742 58.32)",
+          "oklch(95.00% 0.15742 58.32)"
+        ]
+      },
+      "adjacent": {
+        "role": "secondary",
+        "displayName": "Intilliggande vävnad",
+        "canonical": "#087B88",
+        "tonalRamp": [
+          "oklch(15.00% 0.09016 207.93)",
+          "oklch(26.43% 0.09016 207.93)",
+          "oklch(37.86% 0.09016 207.93)",
+          "oklch(49.29% 0.09016 207.93)",
+          "oklch(60.71% 0.09016 207.93)",
+          "oklch(72.14% 0.09016 207.93)",
+          "oklch(83.57% 0.09016 207.93)",
+          "oklch(95.00% 0.09016 207.93)"
+        ]
+      },
+      "gene": {
+        "role": "tertiary",
+        "displayName": "Båda RNA-signalerna",
+        "canonical": "#7C3AED",
+        "tonalRamp": [
+          "oklch(15.00% 0.24659 293.01)",
+          "oklch(26.43% 0.24659 293.01)",
+          "oklch(37.86% 0.24659 293.01)",
+          "oklch(49.29% 0.24659 293.01)",
+          "oklch(60.71% 0.24659 293.01)",
+          "oklch(72.14% 0.24659 293.01)",
+          "oklch(83.57% 0.24659 293.01)",
+          "oklch(95.00% 0.24659 293.01)"
+        ]
+      },
+      "muted-point": {
+        "role": "neutral",
+        "displayName": "Övriga celler",
+        "canonical": "#8799AC",
+        "tonalRamp": [
+          "oklch(15.00% 0.03488 249.77)",
+          "oklch(26.43% 0.03488 249.77)",
+          "oklch(37.86% 0.03488 249.77)",
+          "oklch(49.29% 0.03488 249.77)",
+          "oklch(60.71% 0.03488 249.77)",
+          "oklch(72.14% 0.03488 249.77)",
+          "oklch(83.57% 0.03488 249.77)",
+          "oklch(95.00% 0.03488 249.77)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Vit diagramyta",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 89.88)",
+          "oklch(26.43% 0.00000 89.88)",
+          "oklch(37.86% 0.00000 89.88)",
+          "oklch(49.29% 0.00000 89.88)",
+          "oklch(60.71% 0.00000 89.88)",
+          "oklch(72.14% 0.00000 89.88)",
+          "oklch(83.57% 0.00000 89.88)",
+          "oklch(95.00% 0.00000 89.88)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Ramkant",
+        "canonical": "#879BB0",
+        "tonalRamp": [
+          "oklch(15.00% 0.03852 249.68)",
+          "oklch(26.43% 0.03852 249.68)",
+          "oklch(37.86% 0.03852 249.68)",
+          "oklch(49.29% 0.03852 249.68)",
+          "oklch(60.71% 0.03852 249.68)",
+          "oklch(72.14% 0.03852 249.68)",
+          "oklch(83.57% 0.03852 249.68)",
+          "oklch(95.00% 0.03852 249.68)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Rubriktext",
+        "canonical": "#12263C",
+        "tonalRamp": [
+          "oklch(15.00% 0.04902 252.18)",
+          "oklch(26.43% 0.04902 252.18)",
+          "oklch(37.86% 0.04902 252.18)",
+          "oklch(49.29% 0.04902 252.18)",
+          "oklch(60.71% 0.04902 252.18)",
+          "oklch(72.14% 0.04902 252.18)",
+          "oklch(83.57% 0.04902 252.18)",
+          "oklch(95.00% 0.04902 252.18)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Brödtext",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "oklch(15.00% 0.03916 257.29)",
+          "oklch(26.43% 0.03916 257.29)",
+          "oklch(37.86% 0.03916 257.29)",
+          "oklch(49.29% 0.03916 257.29)",
+          "oklch(60.71% 0.03916 257.29)",
+          "oklch(72.14% 0.03916 257.29)",
+          "oklch(83.57% 0.03916 257.29)",
+          "oklch(95.00% 0.03916 257.29)"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Sekundär text",
+        "canonical": "#526479",
+        "tonalRamp": [
+          "oklch(15.00% 0.04025 252.53)",
+          "oklch(26.43% 0.04025 252.53)",
+          "oklch(37.86% 0.04025 252.53)",
+          "oklch(49.29% 0.04025 252.53)",
+          "oklch(60.71% 0.04025 252.53)",
+          "oklch(72.14% 0.04025 252.53)",
+          "oklch(83.57% 0.04025 252.53)",
+          "oklch(95.00% 0.04025 252.53)"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Stödlinjer",
+        "canonical": "#DCE5EE",
+        "tonalRamp": [
+          "oklch(15.00% 0.01563 248.00)",
+          "oklch(26.43% 0.01563 248.00)",
+          "oklch(37.86% 0.01563 248.00)",
+          "oklch(49.29% 0.01563 248.00)",
+          "oklch(60.71% 0.01563 248.00)",
+          "oklch(72.14% 0.01563 248.00)",
+          "oklch(83.57% 0.01563 248.00)",
+          "oklch(95.00% 0.01563 248.00)"
+        ]
+      },
+      "axis": {
+        "role": "neutral",
+        "displayName": "Axlar",
+        "canonical": "#8799AF",
+        "tonalRamp": [
+          "oklch(15.00% 0.03857 253.54)",
+          "oklch(26.43% 0.03857 253.54)",
+          "oklch(37.86% 0.03857 253.54)",
+          "oklch(49.29% 0.03857 253.54)",
+          "oklch(60.71% 0.03857 253.54)",
+          "oklch(72.14% 0.03857 253.54)",
+          "oklch(83.57% 0.03857 253.54)",
+          "oklch(95.00% 0.03857 253.54)"
+        ]
+      },
+      "k1": {
+        "role": "tertiary",
+        "displayName": "Kluster K1",
+        "canonical": "#0072B2",
+        "tonalRamp": [
+          "oklch(15.00% 0.13131 244.05)",
+          "oklch(26.43% 0.13131 244.05)",
+          "oklch(37.86% 0.13131 244.05)",
+          "oklch(49.29% 0.13131 244.05)",
+          "oklch(60.71% 0.13131 244.05)",
+          "oklch(72.14% 0.13131 244.05)",
+          "oklch(83.57% 0.13131 244.05)",
+          "oklch(95.00% 0.13131 244.05)"
+        ]
+      },
+      "k2": {
+        "role": "tertiary",
+        "displayName": "Kluster K2",
+        "canonical": "#D55E00",
+        "tonalRamp": [
+          "oklch(15.00% 0.17047 47.51)",
+          "oklch(26.43% 0.17047 47.51)",
+          "oklch(37.86% 0.17047 47.51)",
+          "oklch(49.29% 0.17047 47.51)",
+          "oklch(60.71% 0.17047 47.51)",
+          "oklch(72.14% 0.17047 47.51)",
+          "oklch(83.57% 0.17047 47.51)",
+          "oklch(95.00% 0.17047 47.51)"
+        ]
+      },
+      "k3": {
+        "role": "tertiary",
+        "displayName": "Kluster K3",
+        "canonical": "#008B6F",
+        "tonalRamp": [
+          "oklch(15.00% 0.11002 171.96)",
+          "oklch(26.43% 0.11002 171.96)",
+          "oklch(37.86% 0.11002 171.96)",
+          "oklch(49.29% 0.11002 171.96)",
+          "oklch(60.71% 0.11002 171.96)",
+          "oklch(72.14% 0.11002 171.96)",
+          "oklch(83.57% 0.11002 171.96)",
+          "oklch(95.00% 0.11002 171.96)"
+        ]
+      },
+      "k4": {
+        "role": "tertiary",
+        "displayName": "Kluster K4",
+        "canonical": "#A64F99",
+        "tonalRamp": [
+          "oklch(15.00% 0.14713 333.32)",
+          "oklch(26.43% 0.14713 333.32)",
+          "oklch(37.86% 0.14713 333.32)",
+          "oklch(49.29% 0.14713 333.32)",
+          "oklch(60.71% 0.14713 333.32)",
+          "oklch(72.14% 0.14713 333.32)",
+          "oklch(83.57% 0.14713 333.32)",
+          "oklch(95.00% 0.14713 333.32)"
+        ]
+      },
+      "k5": {
+        "role": "tertiary",
+        "displayName": "Kluster K5",
+        "canonical": "#D99B06",
+        "tonalRamp": [
+          "oklch(15.00% 0.15041 79.70)",
+          "oklch(26.43% 0.15041 79.70)",
+          "oklch(37.86% 0.15041 79.70)",
+          "oklch(49.29% 0.15041 79.70)",
+          "oklch(60.71% 0.15041 79.70)",
+          "oklch(72.14% 0.15041 79.70)",
+          "oklch(83.57% 0.15041 79.70)",
+          "oklch(95.00% 0.15041 79.70)"
+        ]
+      },
+      "k6": {
+        "role": "tertiary",
+        "displayName": "Kluster K6",
+        "canonical": "#5049A6",
+        "tonalRamp": [
+          "oklch(15.00% 0.14477 282.56)",
+          "oklch(26.43% 0.14477 282.56)",
+          "oklch(37.86% 0.14477 282.56)",
+          "oklch(49.29% 0.14477 282.56)",
+          "oklch(60.71% 0.14477 282.56)",
+          "oklch(72.14% 0.14477 282.56)",
+          "oklch(83.57% 0.14477 282.56)",
+          "oklch(95.00% 0.14477 282.56)"
+        ]
+      },
+      "k7": {
+        "role": "tertiary",
+        "displayName": "Kluster K7",
+        "canonical": "#399BC9",
+        "tonalRamp": [
+          "oklch(15.00% 0.11243 232.77)",
+          "oklch(26.43% 0.11243 232.77)",
+          "oklch(37.86% 0.11243 232.77)",
+          "oklch(49.29% 0.11243 232.77)",
+          "oklch(60.71% 0.11243 232.77)",
+          "oklch(72.14% 0.11243 232.77)",
+          "oklch(83.57% 0.11243 232.77)",
+          "oklch(95.00% 0.11243 232.77)"
+        ]
+      },
+      "m0": {
+        "role": "secondary",
+        "displayName": "Matrisskala 1",
+        "canonical": "#EDF8F6",
+        "tonalRamp": [
+          "oklch(15.00% 0.01190 184.09)",
+          "oklch(26.43% 0.01190 184.09)",
+          "oklch(37.86% 0.01190 184.09)",
+          "oklch(49.29% 0.01190 184.09)",
+          "oklch(60.71% 0.01190 184.09)",
+          "oklch(72.14% 0.01190 184.09)",
+          "oklch(83.57% 0.01190 184.09)",
+          "oklch(95.00% 0.01190 184.09)"
+        ]
+      },
+      "m1": {
+        "role": "secondary",
+        "displayName": "Matrisskala 2",
+        "canonical": "#B4E4DC",
+        "tonalRamp": [
+          "oklch(15.00% 0.05074 183.87)",
+          "oklch(26.43% 0.05074 183.87)",
+          "oklch(37.86% 0.05074 183.87)",
+          "oklch(49.29% 0.05074 183.87)",
+          "oklch(60.71% 0.05074 183.87)",
+          "oklch(72.14% 0.05074 183.87)",
+          "oklch(83.57% 0.05074 183.87)",
+          "oklch(95.00% 0.05074 183.87)"
+        ]
+      },
+      "m2": {
+        "role": "secondary",
+        "displayName": "Matrisskala 3",
+        "canonical": "#59BDB5",
+        "tonalRamp": [
+          "oklch(15.00% 0.09442 188.32)",
+          "oklch(26.43% 0.09442 188.32)",
+          "oklch(37.86% 0.09442 188.32)",
+          "oklch(49.29% 0.09442 188.32)",
+          "oklch(60.71% 0.09442 188.32)",
+          "oklch(72.14% 0.09442 188.32)",
+          "oklch(83.57% 0.09442 188.32)",
+          "oklch(95.00% 0.09442 188.32)"
+        ]
+      },
+      "m3": {
+        "role": "secondary",
+        "displayName": "Matrisskala 4",
+        "canonical": "#2788A4",
+        "tonalRamp": [
+          "oklch(15.00% 0.09580 221.71)",
+          "oklch(26.43% 0.09580 221.71)",
+          "oklch(37.86% 0.09580 221.71)",
+          "oklch(49.29% 0.09580 221.71)",
+          "oklch(60.71% 0.09580 221.71)",
+          "oklch(72.14% 0.09580 221.71)",
+          "oklch(83.57% 0.09580 221.71)",
+          "oklch(95.00% 0.09580 221.71)"
+        ]
+      },
+      "m4": {
+        "role": "secondary",
+        "displayName": "Matrisskala 5",
+        "canonical": "#315493",
+        "tonalRamp": [
+          "oklch(15.00% 0.11105 261.20)",
+          "oklch(26.43% 0.11105 261.20)",
+          "oklch(37.86% 0.11105 261.20)",
+          "oklch(49.29% 0.11105 261.20)",
+          "oklch(60.71% 0.11105 261.20)",
+          "oklch(72.14% 0.11105 261.20)",
+          "oklch(83.57% 0.11105 261.20)",
+          "oklch(95.00% 0.11105 261.20)"
+        ]
+      },
+      "m5": {
+        "role": "secondary",
+        "displayName": "Matrisskala 6",
+        "canonical": "#2A215B",
+        "tonalRamp": [
+          "oklch(15.00% 0.09974 285.62)",
+          "oklch(26.43% 0.09974 285.62)",
+          "oklch(37.86% 0.09974 285.62)",
+          "oklch(49.29% 0.09974 285.62)",
+          "oklch(60.71% 0.09974 285.62)",
+          "oklch(72.14% 0.09974 285.62)",
+          "oklch(83.57% 0.09974 285.62)",
+          "oklch(95.00% 0.09974 285.62)"
+        ]
+      },
+      "base": {
+        "role": "neutral",
+        "displayName": "Gråblå fönsterram",
+        "canonical": "#DCE3EB",
+        "tonalRamp": [
+          "oklch(15.00% 0.01326 251.57)",
+          "oklch(26.43% 0.01326 251.57)",
+          "oklch(37.86% 0.01326 251.57)",
+          "oklch(49.29% 0.01326 251.57)",
+          "oklch(60.71% 0.01326 251.57)",
+          "oklch(72.14% 0.01326 251.57)",
+          "oklch(83.57% 0.01326 251.57)",
+          "oklch(95.00% 0.01326 251.57)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Menyrad och avläsningsfält",
+        "canonical": "#F2F5F8",
+        "tonalRamp": [
+          "oklch(15.00% 0.00514 247.88)",
+          "oklch(26.43% 0.00514 247.88)",
+          "oklch(37.86% 0.00514 247.88)",
+          "oklch(49.29% 0.00514 247.88)",
+          "oklch(60.71% 0.00514 247.88)",
+          "oklch(72.14% 0.00514 247.88)",
+          "oklch(83.57% 0.00514 247.88)",
+          "oklch(95.00% 0.00514 247.88)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Inre kant",
+        "canonical": "#B7C3CF",
+        "tonalRamp": [
+          "oklch(15.00% 0.02148 248.09)",
+          "oklch(26.43% 0.02148 248.09)",
+          "oklch(37.86% 0.02148 248.09)",
+          "oklch(49.29% 0.02148 248.09)",
+          "oklch(60.71% 0.02148 248.09)",
+          "oklch(72.14% 0.02148 248.09)",
+          "oklch(83.57% 0.02148 248.09)",
+          "oklch(95.00% 0.02148 248.09)"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Fältetiketter",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "oklch(15.00% 0.03745 257.28)",
+          "oklch(26.43% 0.03745 257.28)",
+          "oklch(37.86% 0.03745 257.28)",
+          "oklch(49.29% 0.03745 257.28)",
+          "oklch(60.71% 0.03745 257.28)",
+          "oklch(72.14% 0.03745 257.28)",
+          "oklch(83.57% 0.03745 257.28)",
+          "oklch(95.00% 0.03745 257.28)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Turkos accent",
+        "canonical": "#0D9488",
+        "tonalRamp": [
+          "oklch(15.00% 0.10384 184.70)",
+          "oklch(26.43% 0.10384 184.70)",
+          "oklch(37.86% 0.10384 184.70)",
+          "oklch(49.29% 0.10384 184.70)",
+          "oklch(60.71% 0.10384 184.70)",
+          "oklch(72.14% 0.10384 184.70)",
+          "oklch(83.57% 0.10384 184.70)",
+          "oklch(95.00% 0.10384 184.70)"
+        ]
+      },
+      "a-text": {
+        "role": "secondary",
+        "displayName": "Prov A vid normal hud",
+        "canonical": "#1D54BF",
+        "tonalRamp": [
+          "oklch(15.00% 0.17795 261.87)",
+          "oklch(26.43% 0.17795 261.87)",
+          "oklch(37.86% 0.17795 261.87)",
+          "oklch(49.29% 0.17795 261.87)",
+          "oklch(60.71% 0.17795 261.87)",
+          "oklch(72.14% 0.17795 261.87)",
+          "oklch(83.57% 0.17795 261.87)",
+          "oklch(95.00% 0.17795 261.87)"
+        ]
+      },
+      "b-text": {
+        "role": "secondary",
+        "displayName": "Prov B vid tumör",
+        "canonical": "#A55005",
+        "tonalRamp": [
+          "oklch(15.00% 0.13359 52.05)",
+          "oklch(26.43% 0.13359 52.05)",
+          "oklch(37.86% 0.13359 52.05)",
+          "oklch(49.29% 0.13359 52.05)",
+          "oklch(60.71% 0.13359 52.05)",
+          "oklch(72.14% 0.13359 52.05)",
+          "oklch(83.57% 0.13359 52.05)",
+          "oklch(95.00% 0.13359 52.05)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Arbetsyta och aktiv flik",
+        "canonical": "#F8FAFC",
+        "tonalRamp": [
+          "oklch(15.00% 0.00341 247.86)",
+          "oklch(26.43% 0.00341 247.86)",
+          "oklch(37.86% 0.00341 247.86)",
+          "oklch(49.29% 0.00341 247.86)",
+          "oklch(60.71% 0.00341 247.86)",
+          "oklch(72.14% 0.00341 247.86)",
+          "oklch(83.57% 0.00341 247.86)",
+          "oklch(95.00% 0.00341 247.86)"
+        ]
+      },
+      "pane": {
+        "role": "neutral",
+        "displayName": "Flikrad och statusrad",
+        "canonical": "#E8EDF3",
+        "tonalRamp": [
+          "oklch(15.00% 0.00971 252.81)",
+          "oklch(26.43% 0.00971 252.81)",
+          "oklch(37.86% 0.00971 252.81)",
+          "oklch(49.29% 0.00971 252.81)",
+          "oklch(60.71% 0.00971 252.81)",
+          "oklch(72.14% 0.00971 252.81)",
+          "oklch(83.57% 0.00971 252.81)",
+          "oklch(95.00% 0.00971 252.81)"
+        ]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Knapparnas skuggsida",
+        "canonical": "#D5DEE8",
+        "tonalRamp": [
+          "oklch(15.00% 0.01681 250.85)",
+          "oklch(26.43% 0.01681 250.85)",
+          "oklch(37.86% 0.01681 250.85)",
+          "oklch(49.29% 0.01681 250.85)",
+          "oklch(60.71% 0.01681 250.85)",
+          "oklch(72.14% 0.01681 250.85)",
+          "oklch(83.57% 0.01681 250.85)",
+          "oklch(95.00% 0.01681 250.85)"
+        ]
+      },
+      "active-top": {
+        "role": "secondary",
+        "displayName": "Titelradens överkant",
+        "canonical": "#416F9D",
+        "tonalRamp": [
+          "oklch(15.00% 0.08884 249.84)",
+          "oklch(26.43% 0.08884 249.84)",
+          "oklch(37.86% 0.08884 249.84)",
+          "oklch(49.29% 0.08884 249.84)",
+          "oklch(60.71% 0.08884 249.84)",
+          "oklch(72.14% 0.08884 249.84)",
+          "oklch(83.57% 0.08884 249.84)",
+          "oklch(95.00% 0.08884 249.84)"
+        ]
+      },
+      "active-bottom": {
+        "role": "secondary",
+        "displayName": "Titelradens nederkant",
+        "canonical": "#24507E",
+        "tonalRamp": [
+          "oklch(15.00% 0.09102 251.69)",
+          "oklch(26.43% 0.09102 251.69)",
+          "oklch(37.86% 0.09102 251.69)",
+          "oklch(49.29% 0.09102 251.69)",
+          "oklch(60.71% 0.09102 251.69)",
+          "oklch(72.14% 0.09102 251.69)",
+          "oklch(83.57% 0.09102 251.69)",
+          "oklch(95.00% 0.09102 251.69)"
+        ]
+      },
+      "pressed": {
+        "role": "secondary",
+        "displayName": "Nedtryckt knapp",
+        "canonical": "#D3E5F6",
+        "tonalRamp": [
+          "oklch(15.00% 0.03020 246.60)",
+          "oklch(26.43% 0.03020 246.60)",
+          "oklch(37.86% 0.03020 246.60)",
+          "oklch(49.29% 0.03020 246.60)",
+          "oklch(60.71% 0.03020 246.60)",
+          "oklch(72.14% 0.03020 246.60)",
+          "oklch(83.57% 0.03020 246.60)",
+          "oklch(95.00% 0.03020 246.60)"
+        ]
+      },
+      "hover": {
+        "role": "tertiary",
+        "displayName": "Knapp under pekaren",
+        "canonical": "#FFD98A",
+        "tonalRamp": [
+          "oklch(15.00% 0.10642 84.68)",
+          "oklch(26.43% 0.10642 84.68)",
+          "oklch(37.86% 0.10642 84.68)",
+          "oklch(49.29% 0.10642 84.68)",
+          "oklch(60.71% 0.10642 84.68)",
+          "oklch(72.14% 0.10642 84.68)",
+          "oklch(83.57% 0.10642 84.68)",
+          "oklch(95.00% 0.10642 84.68)"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Mapp och lås",
+        "canonical": "#E4C476",
+        "tonalRamp": [
+          "oklch(15.00% 0.10389 87.83)",
+          "oklch(26.43% 0.10389 87.83)",
+          "oklch(37.86% 0.10389 87.83)",
+          "oklch(49.29% 0.10389 87.83)",
+          "oklch(60.71% 0.10389 87.83)",
+          "oklch(72.14% 0.10389 87.83)",
+          "oklch(83.57% 0.10389 87.83)",
+          "oklch(95.00% 0.10389 87.83)"
+        ]
+      },
+      "ochre": {
+        "role": "tertiary",
+        "displayName": "Ikonkontur",
+        "canonical": "#6F592B",
+        "tonalRamp": [
+          "oklch(15.00% 0.06967 84.00)",
+          "oklch(26.43% 0.06967 84.00)",
+          "oklch(37.86% 0.06967 84.00)",
+          "oklch(49.29% 0.06967 84.00)",
+          "oklch(60.71% 0.06967 84.00)",
+          "oklch(72.14% 0.06967 84.00)",
+          "oklch(83.57% 0.06967 84.00)",
+          "oklch(95.00% 0.06967 84.00)"
+        ]
+      },
+      "tooltip": {
+        "role": "tertiary",
+        "displayName": "Bakgrund för verktygstips",
+        "canonical": "#FFFFDF",
+        "tonalRamp": [
+          "oklch(15.00% 0.04152 107.13)",
+          "oklch(26.43% 0.04152 107.13)",
+          "oklch(37.86% 0.04152 107.13)",
+          "oklch(49.29% 0.04152 107.13)",
+          "oklch(60.71% 0.04152 107.13)",
+          "oklch(72.14% 0.04152 107.13)",
+          "oklch(83.57% 0.04152 107.13)",
+          "oklch(95.00% 0.04152 107.13)"
+        ]
+      },
+      "blue-deep": {
+        "role": "secondary",
+        "displayName": "Andra provet av normal hud",
+        "canonical": "#173F7E",
+        "tonalRamp": [
+          "oklch(15.00% 0.11597 259.38)",
+          "oklch(26.43% 0.11597 259.38)",
+          "oklch(37.86% 0.11597 259.38)",
+          "oklch(49.29% 0.11597 259.38)",
+          "oklch(60.71% 0.11597 259.38)",
+          "oklch(72.14% 0.11597 259.38)",
+          "oklch(83.57% 0.11597 259.38)",
+          "oklch(95.00% 0.11597 259.38)"
+        ]
+      },
+      "teal-deep": {
+        "role": "secondary",
+        "displayName": "Andra provet av intilliggande vävnad",
+        "canonical": "#18455C",
+        "tonalRamp": [
+          "oklch(15.00% 0.06253 234.41)",
+          "oklch(26.43% 0.06253 234.41)",
+          "oklch(37.86% 0.06253 234.41)",
+          "oklch(49.29% 0.06253 234.41)",
+          "oklch(60.71% 0.06253 234.41)",
+          "oklch(72.14% 0.06253 234.41)",
+          "oklch(83.57% 0.06253 234.41)",
+          "oklch(95.00% 0.06253 234.41)"
+        ]
+      },
+      "amber-deep": {
+        "role": "secondary",
+        "displayName": "Första av två tumörprov",
+        "canonical": "#913A17",
+        "tonalRamp": [
+          "oklch(15.00% 0.12669 40.37)",
+          "oklch(26.43% 0.12669 40.37)",
+          "oklch(37.86% 0.12669 40.37)",
+          "oklch(49.29% 0.12669 40.37)",
+          "oklch(60.71% 0.12669 40.37)",
+          "oklch(72.14% 0.12669 40.37)",
+          "oklch(83.57% 0.12669 40.37)",
+          "oklch(95.00% 0.12669 40.37)"
+        ]
+      },
+      "rail-edge": {
+        "role": "neutral",
+        "displayName": "Verktygsradens nederkant",
+        "canonical": "#E2E7ED",
+        "tonalRamp": [
+          "oklch(15.00% 0.00976 252.81)",
+          "oklch(26.43% 0.00976 252.81)",
+          "oklch(37.86% 0.00976 252.81)",
+          "oklch(49.29% 0.00976 252.81)",
+          "oklch(60.71% 0.00976 252.81)",
+          "oklch(72.14% 0.00976 252.81)",
+          "oklch(83.57% 0.00976 252.81)",
+          "oklch(95.00% 0.00976 252.81)"
+        ]
+      },
+      "adjacent-text": {
+        "role": "secondary",
+        "displayName": "Prov A vid intilliggande vävnad",
+        "canonical": "#066874",
+        "tonalRamp": [
+          "oklch(15.00% 0.08019 208.85)",
+          "oklch(26.43% 0.08019 208.85)",
+          "oklch(37.86% 0.08019 208.85)",
+          "oklch(49.29% 0.08019 208.85)",
+          "oklch(60.71% 0.08019 208.85)",
+          "oklch(72.14% 0.08019 208.85)",
+          "oklch(83.57% 0.08019 208.85)",
+          "oklch(95.00% 0.08019 208.85)"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Linje mellan provvärden",
+        "canonical": "#71869B",
+        "tonalRamp": [
+          "oklch(15.00% 0.04021 248.49)",
+          "oklch(26.43% 0.04021 248.49)",
+          "oklch(37.86% 0.04021 248.49)",
+          "oklch(49.29% 0.04021 248.49)",
+          "oklch(60.71% 0.04021 248.49)",
+          "oklch(72.14% 0.04021 248.49)",
+          "oklch(83.57% 0.04021 248.49)",
+          "oklch(95.00% 0.04021 248.49)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "caption": {
+        "displayName": "Detaljtext",
+        "purpose": "Enheter och etiketter i smala vyer."
+      },
+      "tick": {
+        "displayName": "Axelvärden",
+        "purpose": "Skalstreck i punktdiagrammet och provfördelningen."
+      },
+      "body": {
+        "displayName": "Gränssnitt",
+        "purpose": "Menyer, fält och flikar."
+      },
+      "title": {
+        "displayName": "Rubrik",
+        "purpose": "Rubriker över diagram och tabeller."
+      },
+      "readout": {
+        "displayName": "Avläsning",
+        "purpose": "Mätvärden och provnummer."
+      },
+      "gene": {
+        "displayName": "Gen",
+        "purpose": "Genbeteckningar i tabeller och diagram."
+      },
+      "window": {
+        "displayName": "Fönsterrubrik",
+        "purpose": "Programnamn och dialogrubriker."
+      },
+      "stat": {
+        "displayName": "Mätvärde",
+        "purpose": "Prov A, prov B och skillnaden mellan dem."
+      },
+      "selection": {
+        "displayName": "Aktuellt val",
+        "purpose": "Vald gen eller valt genpar i översikten."
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "max-width-370",
+        "value": "370px"
+      },
+      {
+        "name": "max-width-620",
+        "value": "620px"
+      },
+      {
+        "name": "max-width-760",
+        "value": "760px"
+      },
+      {
+        "name": "max-width-855",
+        "value": "855px"
+      },
+      {
+        "name": "max-width-960",
+        "value": "960px"
+      },
+      {
+        "name": "max-width-1100",
+        "value": "1100px"
+      },
+      {
+        "name": "max-width-1340",
+        "value": "1340px"
+      },
+      {
+        "name": "max-height-560",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Exportera CSV",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Silvergrå kommandoknapp.",
+      "html": "<button class=\"ds-save\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5\"/></svg>Exportera CSV</button>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;cursor:pointer;font:12px var(--sans,Tahoma,Verdana,Arial,sans-serif);color:var(--ink);padding:4px 9px;border-radius:0}button:hover{color:var(--brand);background:var(--soft)}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}.ds-save{background:linear-gradient(var(--surface),var(--soft) 48%,var(--rail-edge) 51%,var(--chrome));border:1px solid var(--line);box-shadow:inset 1px 1px var(--surface),inset -1px -1px var(--chrome)}.ds-save:hover{background:linear-gradient(var(--tooltip),var(--hover));border-color:var(--ochre);color:var(--ink)}.ds-save:active{background:var(--pressed);box-shadow:inset 1px 1px var(--line),1px 1px var(--surface);border-color:var(--active-top)}"
+    },
+    {
+      "name": "Sökfält",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Filtrerar genlistan.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Sök gen eller genpar\" placeholder=\"Sök gen eller genpar\">",
+      "css": ".ds-search{font:12px var(--sans);padding:4px 6px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);box-shadow:inset 1px 1px var(--edge)}.ds-search:focus-visible{outline:1px solid var(--focus)}"
+    },
+    {
+      "name": "Meny",
+      "kind": "nav",
+      "refersTo": "menu",
+      "description": "Samlar programmets kommandon.",
+      "html": "<nav class=\"ds-menu\"><button>Arkiv</button><button>Visa</button><button>Hjälp</button></nav>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;cursor:pointer;font:12px var(--sans,Tahoma,Verdana,Arial,sans-serif);color:var(--ink);padding:4px 9px;border-radius:0}button:hover{color:var(--brand);background:var(--soft)}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}.ds-menu{background:var(--soft);display:flex}.ds-menu button:hover{background:var(--brand);color:var(--surface)}"
+    },
+    {
+      "name": "Jämförelse",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Visar aktiv jämförelse.",
+      "html": "<nav class=\"ds-modes\"><button aria-pressed=\"true\">Frisk / cancer</button><button>Cancer / cancer</button></nav>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;cursor:pointer;font:12px var(--sans,Tahoma,Verdana,Arial,sans-serif);color:var(--ink);padding:4px 9px;border-radius:0}button:hover{color:var(--brand);background:var(--soft)}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}.ds-modes{display:flex;background:var(--pane)}.ds-modes button{border:1px solid var(--line)}.ds-modes [aria-pressed=true]{color:var(--brand);font-weight:bold;background:var(--canvas);box-shadow:inset 0 2px var(--brand);border-bottom-color:var(--canvas)}"
+    },
+    {
+      "name": "Diagramyta",
+      "kind": "custom",
+      "refersTo": "plot",
+      "description": "Ramar in ett diagram med rubrik.",
+      "html": "<section class=\"ds-panel\"><h3>Prov A × B</h3></section>",
+      "css": ".ds-panel{background:var(--surface);border:1px solid var(--line);border-radius:0;color:var(--ink);min-height:72px}h3{font:bold 12px var(--sans);background:linear-gradient(var(--canvas),var(--pressed));padding:4px 8px;border-bottom:1px solid var(--line);margin:0}"
+    },
+    {
+      "name": "Valt genpar",
+      "kind": "custom",
+      "refersTo": "row-selected",
+      "description": "Samlar A, B och differensen.",
+      "html": "<button class=\"ds-row\" aria-pressed=\"true\"><b>EPCAM + CDH3</b><span>1,33</span><span>5,92</span><span>−4,59</span></button>",
+      "css": "button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;cursor:pointer;font:12px var(--sans,Tahoma,Verdana,Arial,sans-serif);color:var(--ink);padding:4px 9px;border-radius:0}button:hover{color:var(--brand);background:var(--soft)}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}.ds-row{display:grid;grid-template-columns:minmax(0,1fr) 18% 18% 20%;gap:4px;width:100%;text-align:right;padding:4px 8px;border-radius:0;font:12px var(--mono);color:var(--surface);background:var(--brand)}b{text-align:left}"
+    },
+    {
+      "name": "Statusrad",
+      "kind": "custom",
+      "refersTo": "status",
+      "description": "Anger användningsområde.",
+      "html": "<footer class=\"ds-status\">Endast forskning · Ej för diagnostik</footer>",
+      "css": ".ds-status{font:12px var(--sans);color:var(--text);background:var(--pane);border-top:1px solid var(--line);padding:2px 5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Laboratorieprogram från tidigt 2000-tal",
+    "overview": "En gråblå fönsterram samlar menyer, flikar och statusrad. Vita diagramytor håller provdata i centrum. Provval, mätvärden och enheter går att följa mellan tabellen och kartan.",
+    "keyCharacteristics": [
+      "Raka hörn och smala, nedsänkta kanter.",
+      "Silvergrå knappar med tydligt nedtryckt läge.",
+      "Justerade sifferkolumner och synliga enheter."
+    ],
+    "rules": [],
+    "dos": [
+      "Visa A minus B med tecken och rätt enhet.",
+      "Visa både färg och form för prov A och B.",
+      "Ange hur många celler kartan visar av hela underlaget."
+    ],
+    "donts": [
+      "Koppla aldrig ihop prov utan stöd för samma person.",
+      "Rita aldrig enskilda celler för en studie med enbart provtabeller.",
+      "Använd aldrig klusterfärg som diagnos."
+    ]
+  }
+}

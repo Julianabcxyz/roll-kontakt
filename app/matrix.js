@@ -3,7 +3,10 @@ const $ = (id) => document.getElementById(id);
 // Rows are samples, columns follow the filtered and sorted list. The color
 // domain stays fixed for a study and mode even when the list is filtered.
 let matrixRows=[], cursor, selectedColumn=0;
-const palette = [[17,27,42],[44,61,110],[42,118,158],[47,183,178],[149,222,170],[255,226,129]];
+const palette = Array.from({length:6},(_,i)=>{
+  const hex=getComputedStyle(document.documentElement).getPropertyValue('--m'+i).trim();
+  return hex.slice(1).match(/../g).map(pair=>parseInt(pair,16));
+});
 function colorAt(position) {
   const t=Math.sqrt(position)*(palette.length-1);
   const left=Math.min(palette.length-2,Math.floor(t));
@@ -26,8 +29,9 @@ function paintMatrix() {
   for(let i=0;i<24;i++) {
     const tile=node('span');tile.style.background=colorAt(i/23);legend.append(tile);
   }
-  $('legend').replaceChildren('0',legend,fmt(max)+(s.bulk?' log₂':' %'));
-  $('legend').title='Kvadratrotsskala, samma för hela urvalet';
+  const units = s.bulk?'log₂(CPM + 1)':'Dubbelpositiva (%)';
+  $('legend').replaceChildren(node('span','unitBadge',units),'0',legend,fmt(max));
+  $('legend').title=units+' · Kvadratrotsskala, samma för hela urvalet';
   $('dimensions').textContent=matrixRows.length+' prov × '+visible.length+(s.bulk?' gener':' genpar');
   matrix.style.setProperty('--cols',visible.length);
   matrix.style.setProperty('--row-count',matrixRows.length);
@@ -37,7 +41,7 @@ function paintMatrix() {
     const row=node('div','band'+(active?' selected':'')+(same()&&side==='B'?' second':''));
     const name=node('span','bandName');
     name.append(node('span','',same()?(side==='A'?id:''):shortId(id)),node('b',side.toLowerCase(),same()?side:''));
-    name.title=id;
+    name.title=id+(side?' · '+label(mode[side==='A'?0:1]):'');
     row.append(name);
     for(const [x,{g}] of visible.entries()) {
       const tile=node('span','tile');
@@ -53,9 +57,10 @@ function inspect(x,y,focus=false) {
   cursor=$('matrix').children[y].children[x+1];
   cursor.classList.add('cursor');
   const {r,id,side}=matrixRows[y],g=visible[x].g;
-  const label=same()?id+' · '+side:id;
-  const count=s.bulk?' log₂(CPM + 1)':' % ('+fmt(r.v[g])+' av '+fmt(r.n)+' celler)';
-  $('readout').replaceChildren(node('b','',g),'  /  '+label+'  /  '+fmt(value(r,g))+count);
+  const sampleName=same()?id+' · '+side+' '+label(mode[side==='A'?0:1]):shortId(id);
+  const count=s.bulk?' log₂(CPM + 1)':' % ('+fmt(r.v[g])+'/'+fmt(r.n)+')';
+  $('readout').replaceChildren(node('b','',g),' · '+sampleName+' · '+decimal(value(r,g))+count);
+  $('readout').title=$('readout').textContent;
   if(focus) cursor.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function markGene() {

@@ -2,12 +2,19 @@
 
 ## Så använder du den nya vyn
 
-Öppna **Starta.cmd**. Startvyn jämför ett tumörprov med normal hud från samma person i GSE144236. Personen har beteckningen P1 i studien. Välj en annan person i listan för prov A eller klicka på en rad i **Matchade prover**. När **Samma person** är markerat följer prov B med.
+Öppna **Starta.cmd**. På en bred skärm tar 3D-vyn ungefär 60 % av diagramytan. Uttrycksmatrisen och punktdiagrammet delar på resterande 40 % till höger. Genlistan ligger under diagrammen. **Störst skillnad** sorterar efter skillnadens storlek oavsett tecken.
+
+Menyraden följer äldre laboratorieprogram för Windows. **Arkiv** innehåller datakällor och export. Under **Analys** finns sökning och uppgifter om urvalet. Under **Visa** kan du förstora kartan eller matrisen. Tryck **Esc** för att se alla diagram igen. **Hjälp** öppnar manualen. Du kan använda programmet utan internet. För att öppna en extern källänk behöver du internet.
+
+Startvyn visar normal hud (A) och tumör (B) från P1 i GSE144236. Välj en annan person i listan för prov A eller klicka på en rad i **Matchade prover**. När **Samma person** är markerat följer prov B med. I urval med enbart normal hud startar appen med två olika normalprov.
+
+I GSE125285 och GSE141526 är A vävnad intill tumören. Den kan vara påverkad av tumören. GSE125285 har matchade vävnadsprov, medan GSE141526 visas utan parning. Normal hud följer studiens klassning av provet.
 
 - Dra i **Cellkarta** för att rotera. Klicka på en färg för att framhäva en grupp. Klicka igen för att se alla.
 - Välj **Prov** för att färga cellerna från A och B. Övriga celler ligger kvar i grått som jämförelse. **Genpar** markerar celler med båda RNA-signalerna över noll i hela kartan.
-- I **Prov A × B** visar varje punkt en rad i genlistan. Under diagonalen är värdet högre i A. Klicka på punkten för att se den genen eller det genparet i de andra diagrammen.
-- **Uttrycksmatris** visar prover på rader och de sökta generna eller genparen i kolumner. Välj en ruta med musen eller piltangenterna och Enter. F1 visar manualen.
+- I **Prov A × B** ligger A på den vågräta axeln och B på den lodräta. Ovanför diagonalen är B högre och A − B negativt. Under diagonalen är A högre. På linjen är värdena lika. Klicka på en punkt för att välja raden i genlistan. En tillgänglig cellkarta växlar då till **Genpar**.
+- Punktdiagrammet använder kvadratrotsskala på båda axlarna för procentandelar så att små värden går lättare att urskilja. Avläsningen är i procent. För hel vävnad är skalan linjär i log₂(CPM + 1) och varje punkt motsvarar en gen.
+- **Uttrycksmatris** visar prover på rader och de sökta generna eller genparen i kolumner. Välj en ruta med musen eller piltangenterna och Enter. Vid parning väljer rutan både person och gen eller genpar. Prova att välja P2 och se hur A och B ändras samtidigt. I oparade lägen ändras bara den valda genen eller genparet.
 
 ## Hur många celler syns på kartan?
 
@@ -19,7 +26,9 @@
 
 I de två första kartorna valdes celler slumpmässigt utan återläggning inom varje prov. Gränsen gör att de största proverna tar mindre plats. Prover från samma person kan innehålla olika många celler. Kartorna från GSE144236 överlappar, så deras cellantal ska inte läggas ihop.
 
-Tabellens andelar beräknas alltid på hela det valda provet. I startvyn har P1 exempelvis båda RNA-signalerna för EPCAM och CDH3 i 63 av 1 064 celler från tumörprovet och i 10 av 751 från normal hud. Det ger 5,92 % respektive 1,33 %. På kartan syns 320 celler från vardera provet. Antalet markerade punkter där kan därför ge en annan andel.
+Tabellen använder hela det valda provet. För EPCAM + CDH3 hos P1 registrerades båda RNA-signalerna i 10 av 751 celler från normal hud (1,33 %) och i 63 av 1 064 från tumörprovet (5,92 %). **A − B blir −4,59 procentenheter**. B är högre hos alla sju personer i keratinocyturvalet. Medianen av de sju skillnaderna är −5,51 procentenheter. På kartan syns bara 320 celler per prov för P1.
+
+CSV-exporten följer urvalet och sorteringen. `A_minus_B` är skillnaden i procentenheter för cellandelar och i log₂(CPM + 1) för hel vävnad. I [version 0.5](RAPPORT_v05.md) kom tumörprovet först. För samma kontroll- och tumörprov byter därför skillnaden tecken. Jämför `Typ_A`, `Typ_B` och provkoderna innan du sammanför exporter.
 
 Övriga åtta urval använder en 3D-punkt per gen eller genpar. Axlarna visar A, B och medianen för proverna i matrisen. De vyerna innehåller inga enskilda cellpunkter.
 
@@ -34,7 +43,7 @@ Slumpfröet är 144236. Körningen använde scikit-learn 1.9.0, NumPy 2.5.0, Sci
 
 ## Kontroller och nästa steg
 
-Sex automatiska datatester godkändes. De kontrollerar bland annat provpar, antal, täckningen av genpanelen och kopplingen mellan celler och kluster. Gränssnittstestet i Edge gick igenom 25 jämförelselägen, tangentbordsstyrning, diagram, sökning, CSV, hjälp och olika skärmbredder.
+Sex datatester kontrollerar bland annat provpar, antal, genpanelens täckning och kopplingen mellan celler och kluster. Gränssnittstestet körs i Edge med nätverket avstängt och omfattar 25 kombinationer av urval och jämförelseläge. Det kontrollerar även provordning, tecken i CSV-exporten, synliga matrisrutor, byte av provpar, menyer, sökning och kortkommandon. Layouten testas även på en smal mobilskärm.
 
 De elva urvalen från nio källor är samma underlag som i [0.5](RAPPORT_v05.md). Där finns källänkar och kända begränsningar. Projektet täcker en del av tillgänglig hudcancerforskning. Appen kan användas för att undersöka data. Den kan inte ställa diagnos eller avgöra om en behandling fungerar.
 

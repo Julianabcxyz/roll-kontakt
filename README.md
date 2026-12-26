@@ -4,7 +4,9 @@ Lokal forskningsapp för att jämföra RNA i hudprover. Välj två prov, sök ef
 
 **Windows** — packa upp hela repot och dubbelklicka på **Starta.cmd**. På andra system öppnar du **index.html** med mappen **app** bredvid. F1 eller ? visar manualen. Tryck / för att söka. CSV-exporten följer ditt urval.
 
-Startvyn visar en roterbar cellkarta, en uttrycksmatris, ett punktdiagram och parade prov. Dra i kartan, zooma med + eller − och välj **Prov** för att se var cellerna från A och B ligger. Välj en punkt i **Prov A × B** för att byta genpar. Med **Genpar** i kartan ser du vilka visade celler som har båda RNA-signalerna.
+På datorn har den ljusa arbetsytan en roterbar 3D-vy till vänster och två diagram till höger. Välj en punkt i **Prov A × B** för att markera motsvarande rad i genlistan. Finns en cellkarta växlar den till **Genpar** och markerar celler med båda RNA-signalerna. I övriga urval visar 3D-vyn en punkt per gen eller genpar baserat på provvärden.
+
+**Startvyn jämför normal hud (A) med tumör (B) från samma person.** För EPCAM + CDH3 hos P1 är andelarna 1,33 % och 5,92 %. Skillnaden A − B är −4,59 procentenheter. Vid jämförelser av olika provtyper har CSV-exporten därför omvänt tecken mot version 0.5 för samma provpar. Kontrollera kolumnerna `Typ_A` och `Typ_B` när du jämför filer.
 
 Appen visar bearbetade data från öppna forskningsstudier. Den är inte validerad för diagnos, prognos eller behandlingsval. Läs [arbetsrapporten för 0.6](RAPPORT_v06.md), [datakällorna för 0.5](RAPPORT_v05.md) och [underlaget för 0.4](RAPPORT_v04.md).
 
@@ -12,10 +14,10 @@ Appen visar bearbetade data från öppna forskningsstudier. Den är inte valider
 
 | Vill du jämföra | Välj i appen |
 |---|---|
-| Tumör och normal hud hos samma person | Skivepitelcancer · Keratinocyter eller Alla celltyper. Behåll Samma person markerat. |
-| Två tumörprov eller två normalprov | Cancer / cancer eller Frisk / frisk. Välj två olika prover. |
-| Basalcellscancer och normal hud från olika donatorer | Basalcellscancer · Hårfollikel |
-| Tumör och intilliggande vävnad hos samma person | Basalcellscancer eller Skivepitelcancer · Vävnad |
+| Normal hud och tumör hos samma person | Skivepitelcancer · Keratinocyter eller Alla celltyper. Behåll **Samma person** markerat. |
+| Två tumörprov eller två normalprov | **Tumör / tumör** eller **Normal hud / normal hud**. Välj två olika prover. |
+| Normal hud och basalcellscancer från olika donatorer | Basalcellscancer · Hårfollikel |
+| Intilliggande vävnad och tumör hos samma person | Basalcellscancer eller Skivepitelcancer · Vävnad. Välj **Intilliggande / tumör**. |
 
 Enstaka geners uttryck i hel vävnad och andelen celler med två RNA-signaler har olika enheter. Varje jämförelse stannar inom en studie, en mätmetod och ett urval.
 

@@ -3,14 +3,25 @@
 // Keep the underlying coordinates fixed when the selection or camera changes.
 const canvas = $('scatter3d');
 const ctx = canvas.getContext('2d');
-const clusterColors = ['#53dbc7','#fc987a','#a894ff','#75baff','#f2ce6b','#ed80bd','#a6da74'];
-const sampleColors = ['#ff987a','#65decd','#536579'];
+// Resolve after a sample change so the A and B colors follow the specimen order.
+function graphTheme() {
+  const style = getComputedStyle(document.documentElement);
+  const token = name => style.getPropertyValue('--' + name).trim();
+  return {
+    clusters: Array.from({length:7}, (_, i) => token('k' + (i+1))),
+    samples: [token('a'),token('b'),token('muted-point')],
+    hits: [token('gene'),token('muted-point')],
+    grid: token('grid'), axis: token('axis'), dim: token('dim'),
+    ink: token('ink'), surface: token('surface'), mono: token('mono'),
+  };
+}
+let theme;
 let field = [], projected = [], viewKey, map, coloring = 'cluster', highlight = null;
 let yaw, pitch, zoom, animation, drag, frame;
 
 function resetCamera() {
   stopRotation();
-  yaw = -.53; pitch = .32; zoom = 1;
+  yaw = map ? .2 : -.53; pitch = map ? .55 : .32; zoom = 1;
   requestDraw();
 }
 function requestDraw() {
@@ -35,6 +46,7 @@ function scaleZoom(factor) {
   requestDraw();
 }
 function syncGraphs() {
+  theme = graphTheme();
   const key = $('study').value;
   if (key !== viewKey) {
     viewKey = key;
@@ -81,9 +93,9 @@ function syncGraphs() {
   drawComparison();
 }
 function setLegend() {
-  const names = !map ? ['A > B','B > A','A = B'] : coloring==='cluster' ? clusterColors.map((_,i)=>'K'+(i+1)) :
+  const names = !map ? ['A > B','B > A','A = B'] : coloring==='cluster' ? theme.clusters.map((_,i)=>'K'+(i+1)) :
     coloring==='sample' ? ['Prov A','Prov B','Övriga'] : ['Båda RNA','Övriga'];
-  const colors = coloring==='cluster' ? clusterColors : coloring==='gene' ? ['#ffcd67','#496282'] : sampleColors;
+  const colors = coloring==='cluster' ? theme.clusters : coloring==='gene' ? theme.hits : theme.samples;
   const counts = names.map(()=>0);
   for(const p of field){p.color = colors[p.bin]; counts[p.bin]++;}
   if(!counts[highlight]) highlight=null;
@@ -118,60 +130,91 @@ function normalizeField() {
     p.xyz = ['x','y','z'].map((k,i)=>(2*p[k]-(map?bounds[i][0]+bounds[i][1]:max))/max);
   }
 }
+// A constant camera distance and uniform scale preserve the embedding while rotating.
+function projection(yaw,pitch) {
+  const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+  return (x,y,z)=>{
+    const u=x*cy+z*sy,v=z*cy-x*sy,depth=v*cp+y*sp;
+    const perspective=4.8/(4.8-depth);
+    return [u*perspective,(v*sp-y*cp)*perspective,depth];
+  };
+}
 function drawField() {
   frame = null;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h || !field.length) return;
-  const meta = $('fieldMeta');
-  const metaRight = meta.offsetLeft + meta.offsetWidth + 6;
-  const metaBottom = meta.offsetTop + meta.offsetHeight;
   const pixelRatio = Math.min(2,window.devicePixelRatio || 1);
   if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)) {
     canvas.width=Math.round(w*pixelRatio); canvas.height=Math.round(h*pixelRatio);
   }
   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
-  ctx.clearRect(0,0,w,h);
-  const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
-  const scale = Math.min(w*.37,h*(map ? .415 : .292))*zoom;
+  ctx.fillStyle=theme.surface;
+  ctx.fillRect(0,0,w,h);
+  const rotate=projection(yaw,pitch);
+  const reserve=w>340?30:22;
+  const scale=(map?Math.min((w-reserve)*.41,h*.505):Math.min((w-reserve)*.29,h*.278))*zoom;
+  const cx=(w-reserve)/2, cy=h/2;
   function project(x,y,z) {
-    const u=x*cy+z*sy,v=z*cy-x*sy,depth=v*cp+y*sp;
-    const k=scale*4.8/(4.8-depth);
-    return [w/2+u*k,h/2-(y*cp-v*sp)*k,depth];
+    const [u,v,depth]=rotate(x,y,z);
+    return [cx+u*scale,cy+v*scale,depth];
   }
   function line(a,b,color) {
     ctx.beginPath();ctx.moveTo(...project(...a).slice(0,2));ctx.lineTo(...project(...b).slice(0,2));
-    ctx.strokeStyle=color;ctx.lineWidth=.75;ctx.stroke();
+    ctx.strokeStyle=color;ctx.lineWidth=.8;ctx.stroke();
   }
+  const floor=map?-.85:-1;
   for(let i=-1;i<=1;i+=.25){
-    line([i,-1,-1],[i,-1,1],'#243547');line([-1,-1,i],[1,-1,i],'#243547');
+    line([i,floor,-1],[i,floor,1],theme.grid);
+    line([-1,floor,i],[1,floor,i],theme.grid);
   }
-  for(let i=0;i<3;i++) {
-    const end=[-1,-1,-1];end[i]=1;
-    line([-1,-1,-1],end,'#536a82');
-    const [x,y]=project(...end);
-    ctx.fillStyle='#91a9bd';ctx.font='11px Consolas,monospace';
-    if(x>=0 && x<w-22 && y>=0 && y<h) {
-      const top = x < metaRight ? metaBottom + 15 : 14;
-      ctx.fillText((map?['t1','t2','t3']:['A','B','Med'])[i],x+3,Math.max(top,y-4));
+  ctx.font='600 11px '+theme.mono;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  if (!map) {
+    for(let i=0;i<3;i++) {
+      const end=[-1,-1,-1];end[i]=1;
+      line([-1,-1,-1],end,theme.axis);
+      const [x,y]=project(...end);
+      if(x>0 && x<w-30 && y>0 && y<h){
+        ctx.fillStyle=[theme.samples[0],theme.samples[1],theme.ink][i];
+        ctx.fillText(['A','B','Med'][i],Math.max(14,x),Math.max(9,Math.min(h-9,y+(i===1?-12:12))));
+      }
     }
   }
-  projected = field.map(p=>{
+  projected=field.map(p=>{
     const [x,y,z]=project(...p.xyz);
     const bright=highlight!==null ? p.bin===highlight : !map || coloring==='cluster' || (coloring==='sample'?p.bin!==2:p.detected);
     return {x,y,z,p,bright};
   }).sort((a,b)=>a.bright-b.bright || a.z-b.z);
   let marked;
+  const size=Math.max(1.25,Math.min(3.1,Math.min(w,h)/215))*Math.sqrt(zoom);
   for(const point of projected) {
     const {x,y,z,p,bright}=point;
     if (x<0||x>w||y<0||y>h)continue;
-    ctx.globalAlpha=bright?Math.min(1,.84+.14*z):.26;
-    ctx.fillStyle=p.color;
-    const radius=map?Math.max(.8,(bright?1.65:1.1)*Math.sqrt(zoom)*(1+.22*z)*Math.min(1.5,h/260)):4;
+    const hit=map && coloring==='gene' && bright && p.detected;
+    ctx.globalAlpha=bright?(hit?1:Math.min(.97,.82+.15*z)):.32;
+    ctx.fillStyle=bright?p.color:theme.samples[2];
+    const radius=map?size*(hit?1.45:bright?1:.8)*(1+.19*z):4.3;
     ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI);ctx.fill();
+    if(hit){ctx.strokeStyle=theme.surface;ctx.lineWidth=.55;ctx.stroke();}
     if(p.g===gene)marked=point;
   }
   ctx.globalAlpha=1;
-  if(marked){ctx.beginPath();ctx.arc(marked.x,marked.y,7,0,2*Math.PI);ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke();}
+  if(marked){ctx.beginPath();ctx.arc(marked.x,marked.y,7,0,2*Math.PI);ctx.strokeStyle=theme.ink;ctx.lineWidth=1.5;ctx.stroke();}
+  if(map) {
+    // Orientation only. t-SNE coordinates have no physical units.
+    const x=45,y=h-41;
+    for(let i=0;i<3;i++) {
+      const v=[0,0,0]; v[i]=1;
+      const [u,t,d]=rotate(...v);
+      const a=u*(1-d/4.8), b=t*(1-d/4.8);
+      ctx.strokeStyle=theme.axis;ctx.lineWidth=1.25;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+a*23,y+b*23);ctx.stroke();
+      if(Math.hypot(a,b)>.32){
+        ctx.fillStyle=theme.dim;
+        ctx.fillText('t'+(i+1),x+a*34,y+b*34);
+      }
+    }
+  }
 }
 function probePoint(e) {
   const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
@@ -246,30 +289,58 @@ function drawComparison() {
     if(text!=null)el.textContent=text;
     svg.append(el);return el;
   }
+  // The same transformation and domain on both axes keep the identity line meaningful.
   const peak=Math.max(.01,...visible.flatMap(({x,y})=>[x,y]));
-  const step=[.005,.01,.025,.05,.1,.2,.25,.5,1,2,2.5,3,4,5,10,15,20,25].find(n=>n*4>=peak)??peak/4;
-  const X=x=>38+(w-57)*x/(step*4),Y=y=>h-25-(h-42)*y/(step*4);
-  $('scatterUnit').textContent=s.bulk?'log₂(CPM + 1)':'Andel celler (%)';
-  for(let i=0;i<=4;i++) {
-    const n=step*i;
-    add('path',{d:'M'+X(n)+' 17V'+Y(0)+'M38 '+Y(n)+'H'+X(step*4),class:'gridline'});
-    add('text',{x:X(n),y:h-8,'text-anchor':'middle'},fmt(n));
-    add('text',{x:30,y:Y(n)+4,'text-anchor':'end'},fmt(n));
+  const divisions=w<280||h<158?3:4;
+  const exponent=s.bulk?1:2;
+  const rawStep=peak/(divisions**exponent);
+  const base=10**Math.floor(Math.log10(rawStep));
+  const step=base*([1,1.25,1.5,1.75,2,2.5,3,4,5,6,7,8,9,10].find(n=>base*n>=rawStep)??10);
+  const ceiling=Math.min(s.bulk?Infinity:100,step*divisions**exponent);
+  // On short screens put the X label at the end of its axis to save a row.
+  const compact=h<145;
+  const bottom=h-(compact?23:39),top=compact?10:13,left=53,right=w-(compact?(s.bulk?76:54):21);
+  const ratio=n=>s.bulk?n/ceiling:Math.sqrt(n/ceiling);
+  const X=x=>left+(right-left)*ratio(x),Y=y=>bottom-(bottom-top)*ratio(y);
+  const unitLabel=s.bulk?(compact?'log₂':'log₂(CPM + 1)'):'%';
+  const precision=ceiling<.2?4:ceiling<1?3:2;
+  const tickLabel=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:precision});
+  $('scatterUnit').textContent=s.bulk?'log₂(CPM + 1)':'Dubbelpositiva (%) · √-skala';
+  $('scatterUnit').title=s.bulk?'Linjär skala för log₂(CPM + 1)':'Kvadratrotsskala på båda axlarna. Avläsning i procent.';
+  for(let i=0;i<=divisions;i++) {
+    const n=ceiling*(i/divisions)**exponent;
+    add('path',{d:'M'+X(n)+' '+top+'V'+bottom+'M'+left+' '+Y(n)+'H'+right,class:'gridline'});
+    add('text',{x:X(n),y:bottom+16,'text-anchor':'middle'},tickLabel(n));
+    add('text',{x:left-9,y:Y(n)+4,'text-anchor':'end'},tickLabel(n));
   }
-  add('path',{d:'M38 '+Y(0)+'L'+X(step*4)+' 17',class:'diagonal'});
-  add('text',{x:8,y:11,class:'b'},'B');add('text',{x:w-9,y:h-8,class:'a'},'A');
-  const report=({g,x,y})=>{$('scatterReadout').textContent=g+'   /   A '+fmt(x)+unit()+'   B '+fmt(y)+unit();};
+  add('path',{d:'M'+left+' '+top+'V'+bottom+'H'+right,fill:'none',stroke:theme.axis});
+  add('path',{d:'M'+left+' '+bottom+'L'+right+' '+top,class:'diagonal'});
+  const yMid=(bottom+top)/2;
+  add('text',{x:12,y:yMid,'text-anchor':'middle',transform:'rotate(-90 12 '+yMid+')',class:'b'},'B · '+unitLabel);
+  add('text',{x:compact?w-3:(left+right)/2,y:h-(compact?7:5),'text-anchor':compact?'end':'middle',class:'a'},'A · '+unitLabel);
+  const cursor=add('path',{stroke:theme.dim,'stroke-dasharray':'3 3','stroke-width':1,fill:'none','pointer-events':'none'});
   const active=visible.find(r=>r.g===gene);
+  const describe=({g,x,y})=>g+' · A '+fmt(x)+unit()+' · B '+fmt(y)+unit();
+  const report=r=>{
+    $('scatterReadout').textContent=describe(r);
+    const x=X(r.x),y=Y(r.y);
+    cursor.setAttribute('d','M'+left+' '+y+'H'+x+'V'+bottom);
+  };
   report(active);
   for(const r of [...visible.filter(r=>r!==active),active]) {
     const {g,x,y,d}=r;
-    const dot=add('circle',{cx:X(x),cy:Y(y),r:r===active?5:3.7,fill:sampleColors[d>0?0:d<0?1:2],
-      'data-gene':g,tabindex:0,role:'button','aria-label':g+' · A '+fmt(x)+' · B '+fmt(y),'aria-pressed':r===active});
+    const dot=add('circle',{cx:X(x),cy:Y(y),r:r===active?5.6:w<330?3.4:4,fill:theme.samples[d>0?0:d<0?1:2],
+      'data-gene':g,tabindex:0,role:'button','aria-label':describe(r),'aria-pressed':r===active});
+    const select=()=>{
+      if(map)coloring='gene';
+      highlight=null;
+      chooseGene(g);
+    };
     dot.onpointerenter=dot.onfocus=()=>report(r);
     dot.onpointerleave=dot.onblur=()=>report(active);
-    dot.onclick=()=>chooseGene(g);
+    dot.onclick=select;
     dot.onkeydown=e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseGene(g);svg.lastChild.focus({preventScroll:true});}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();select();svg.lastChild.focus({preventScroll:true});}
     };
   }
 }

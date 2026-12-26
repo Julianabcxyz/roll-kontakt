@@ -1,7 +1,8 @@
 "use strict";
 
 const fmt = (n) => n.toLocaleString("sv-SE", { maximumFractionDigits: 2 });
-const sign = (n) => (n > 0 ? "+" : "") + fmt(n);
+const decimal = n => n.toLocaleString('sv-SE', {minimumFractionDigits:2, maximumFractionDigits:2});
+const sign = (n) => (n > 0 ? '+' : '') + decimal(n);
 const keys = (x) => Object.keys(x || {});
 const options = (el, entries, value) => {
   el.replaceChildren(...entries.map(([id, label]) => new Option(label, id)));
@@ -14,13 +15,15 @@ let s,
 const adjacent = () => s.bulk || s.source === "GSE141526";
 const label = (side) =>
   side === "T" ? "Tumör" : adjacent() ? "Intilliggande" : "Normal hud";
-const same = () => mode === "TN" && s.paired && $("lock").checked;
+const same = () => mode === "NT" && s.paired && $("lock").checked;
 const unit = () => (s.bulk ? "" : " %");
 const value = (row, g) => (s.bulk ? row.v[g] : (100 * row.v[g]) / row.n);
 const group = (k) => s.groups[mode[k]];
 const selected = (k) => group(k)[$(k ? "b" : "a").value];
 function changeStudy() {
   s = studies[$("study").value];
+  $('study').title=s.title+' · '+s.source;
+  document.querySelector('main').scrollTop=0;
   $("query").value = "";
   mode = null;
   $("source").textContent =
@@ -30,29 +33,32 @@ function changeStudy() {
       ? keys(s.groups.T).length + " matchade personer"
       : "Oparade prover");
   $("modes").replaceChildren();
-  for (const m of ["TN", "TT", "NN"]) {
+  for (const m of ["NT", "TT", "NN"]) {
     const btn = document.createElement("button");
-    const normal = adjacent() ? "Intill" : "Frisk";
+    const normal = adjacent() ? "Intilliggande" : "Normal hud";
     btn.textContent = {
-      TN: "Cancer / " + normal.toLowerCase(),
-      TT: "Cancer / cancer",
+      NT: normal + " / tumör",
+      TT: "Tumör / tumör",
       NN: normal + " / " + normal.toLowerCase(),
     }[m];
     btn.dataset.mode = m;
     btn.prepend(node("span", "modeMark"));
     btn.disabled =
-      !s.groups[m[0]] || keys(s.groups[m[1]]).length < (m === "TN" ? 1 : 2);
+      !s.groups[m[0]] || keys(s.groups[m[1]]).length < (m === "NT" ? 1 : 2);
     btn.onclick = () => setMode(m);
     $("modes").append(btn);
   }
-  setMode(s.groups.T ? "TN" : "NN");
+  setMode(s.groups.T ? "NT" : "NN");
 }
 function setMode(m) {
   const keep = mode?.[0] === m[0] ? $("a").value : null;
   mode = m;
+  // Use two shades of the same tissue family when comparing like with like.
+  document.documentElement.dataset.mode = m;
+  document.documentElement.dataset.control = adjacent() ? 'adjacent' : 'normal';
   for (const b of $("modes").children)
     b.setAttribute("aria-pressed", b.dataset.mode === m);
-  $("lock").disabled = !s.paired || mode !== "TN";
+  $("lock").disabled = !s.paired || mode !== "NT";
   $("lock").checked = !$("lock").disabled;
   options($("a"), samples(0), keep);
   syncB(true);
@@ -67,7 +73,7 @@ function samples(k) {
 function syncB(reset = false) {
   const a = $("a").value;
   const entries = samples(1).filter(([id]) =>
-    same() ? id === a : (mode === "TN" && !s.paired) || id !== a,
+    same() ? id === a : (mode === "NT" && !s.paired) || id !== a,
   );
   options($("b"), entries, reset ? null : $("b").value);
   $("b").disabled = same();
@@ -99,10 +105,13 @@ function render() {
   $('genes').textContent = visible.length + (s.bulk ? visible.length===1?' gen':' gener' : ' genpar');
   $('unit').textContent = s.bulk ? 'Gen · log₂' : 'Genpar · %';
   $('deltaLabel').textContent = s.bulk ? 'Δ log₂' : 'Δ pe';
-  $('query').placeholder = s.bulk ? 'Sök gen' : 'Sök genpar';
+  $('query').placeholder = s.bulk ? 'Sök gen' : 'Sök gen eller genpar';
+  $('hits').hidden = !search;
+  $('hits').textContent = visible.length + (visible.length===1?' träff':' träffar');
   $('rows').replaceChildren();
   $('save').disabled = !visible.length;
-  const limit = Math.max(...visible.map(r=>Math.abs(r.d)),0.00001);
+  $('method').disabled=!visible.length;
+  if(!visible.length) $('prev').disabled=$('next').disabled=true;
   for (const {g,x,y,d} of visible) {
     const btn = node('button','row');
     btn.dataset.gene = g;
@@ -110,11 +119,7 @@ function render() {
     const [first,second] = g.split(' + ');
     name.append(first);
     if (second) name.append(node('span','plus','+'),second);
-    const delta = node('span','delta',sign(d));
-    const bar = node('span', d<0?'negative':'positive');
-    bar.style.width = 49*Math.abs(d)/limit+'%';
-    delta.append(bar);
-    btn.append(name,node('span','num',fmt(x)),node('span','num',fmt(y)),delta);
+    btn.append(name,node('span','num',decimal(x)),node('span','num',decimal(y)),node('span','delta',sign(d)));
     btn.onclick = () => chooseGene(g,true);
     $('rows').append(btn);
   }
@@ -129,9 +134,10 @@ function chooseGene(g, scroll=false) {
     btn.setAttribute('aria-pressed',btn.dataset.gene===g);
     btn.tabIndex=btn.dataset.gene===g ? 0 : -1;
   }
-  reveal($('rows'),$('rows').querySelector('[aria-pressed=true]'),75);
+  reveal($('rows'),$('rows').querySelector('[aria-pressed=true]'),48);
   $('prev').disabled=visible[0].g===gene;
   $('next').disabled=visible.at(-1).g===gene;
+  $('selectionLabel').textContent=(s.bulk?'Gen':'Genpar')+' '+(visible.findIndex(row=>row.g===g)+1)+' av '+visible.length;
   $('focus').textContent=gene;
   $('tag').textContent=same()?'Parade prover':s.paired?'Olika personer':'Oparade prover';
   $('a').title=$('a').value+' · '+label(mode[0]);
@@ -140,27 +146,27 @@ function chooseGene(g, scroll=false) {
   $('stats').replaceChildren();
   for(const [i,z] of [x,y,d].entries()) {
     const box=node('div',['a','b','difference'][i]);
-    const unitLabel = i===2 ? (s.bulk?'Δ log₂':'procentenheter') : s.bulk?'log₂(CPM + 1)':fmt(selected(i).v[gene])+' av '+fmt(selected(i).n)+' celler';
-    box.append(node('strong','',i===2?sign(z):fmt(z)+unit()),node('small','',unitLabel));
+    const unitLabel = i===2 ? (s.bulk?'Δ log₂':'procent\u00adenheter') : s.bulk?'log₂(CPM + 1)':fmt(selected(i).v[gene])+' av '+fmt(selected(i).n)+' celler';
+    box.append(node('strong','',i===2?sign(z):decimal(z)+unit()),node('small','',unitLabel));
     $('stats').append(box);
   }
   plot(); markGene(); syncGraphs();
-  $('note').textContent = s.note + (s.bulk?'':' Andel celler med båda RNA-signalerna över noll.') +
-    (!s.bulk && Math.min(selected(0).n,selected(1).n)<20?' Minst ett prov har färre än 20 celler. Tolka försiktigt.':'');
-  $('footnote').textContent=$('note').textContent;
-  $('footnote').title=$('note').textContent;
-  if (scroll && matchMedia('(max-width:860px)').matches)
-    document.querySelector('.detail').scrollIntoView({block:'start'});
+  const smallSample=!s.bulk && Math.min(selected(0).n,selected(1).n)<20;
+  $('footnote').textContent=smallSample?'Färre än 20 celler i ett prov. Tolka försiktigt.':$('tag').textContent+'  ·  '+(s.bulk?'Hel vävnad':'Enskilda celler');
+  $('footnote').title=s.note;
+  $('method').textContent=smallSample?'Litet prov…':'Om urvalet…';
+  if (scroll && document.querySelector('.inspector').getBoundingClientRect().top < document.querySelector('main').getBoundingClientRect().top)
+    document.querySelector('main').scrollTop=0;
 }
 function cohort() {
   if (same()) return keys(group(0)).map(id=>({id,rows:[group(0)[id],group(1)[id]], active:id===$('a').value}));
   const data=[];
-  for (const k of mode==='TN'?[0,1]:[0]) {
+  for (const k of mode==='NT'?[0,1]:[0]) {
     for (const [id,row] of Object.entries(group(k))) {
-      const side = mode==='TN'?k:Number(id===$('b').value);
+      const side = mode==='NT'?k:Number(id===$('b').value);
       const active = id===$(side?'b':'a').value;
-      const ref = mode==='TN'||active ? (side?'B':'A')+' · '+id : id;
-      data.push({id:ref, rows:side?[null,row]:[row,null], active, other:mode!=='TN'&&!active});
+      const ref = mode==='NT'||active ? (side?'B':'A')+' · '+id : id;
+      data.push({id:ref, rows:side?[null,row]:[row,null], active, other:mode!=='NT'&&!active});
     }
   }
   return data;
@@ -172,7 +178,7 @@ function plot() {
   const max=fullScale()?100:step*5;
   $('range').hidden=s.bulk;
   $('title').textContent=same()?'Matchade prover':'Fördelning per prov';
-  $('scale').textContent=s.bulk?'log₂(CPM + 1)':'Andel celler (%)';
+  $('scale').textContent=s.bulk?'log₂(CPM + 1)':'Dubbelpositiva (%)';
   const ticks=node('div','ticks');
   for(let i=0;i<=5;i++)ticks.append(node('span','',fmt(max*i/5)));
   const pair=same();
@@ -203,15 +209,18 @@ function plot() {
     }
     if(pair && Math.abs(u-v)/max<0.03) track.classList.add('close');
     row.append(name,track);
-    if(pair)row.append(node('span','a',fmt(u)),node('span','b',fmt(v)),node('span','',sign(u-v)));
-    else row.append(node('span','',fmt(u??v)+unit()));
+    if(pair)row.append(node('span','a',decimal(u)),node('span','b',decimal(v)),node('span','',sign(u-v)));
+    else row.append(node('span','',decimal(u??v)+unit()));
     $('chart').append(row);
   }
   if(pair) {
     const diffs=data.map(({points:[a,b]})=>a-b).sort((a,b)=>a-b);
     const half=Math.floor(diffs.length/2),median=(diffs[half]+diffs.at(-1-half))/2;
-    $('summary').textContent='Median av parade skillnader '+sign(median)+(s.bulk?' log₂':' pe')+' · A högre hos '+diffs.filter(x=>x>0).length+' av '+data.length+' personer';
-  }else $('summary').textContent=mode==='TN'?'A · Tumör     B · '+label('N')+'     Proverna visas utan parning.':'Grå punkter visar övriga prover i gruppen.';
+    const aboveA=diffs.filter(x=>x>0).length, aboveB=diffs.filter(x=>x<0).length;
+    const count = aboveA===aboveB ? 'A högre hos '+aboveA+', B högre hos '+aboveB :
+      (aboveA>aboveB?'A':'B')+' högre hos '+Math.max(aboveA,aboveB)+' av '+data.length+' personer';
+    $('summary').textContent='Median A − B '+sign(median)+(s.bulk?' log₂':' pe')+' · '+count;
+  }else $('summary').textContent=mode==='NT'? 'A · '+label(mode[0])+'     B · '+label(mode[1])+'     Utan parning':'Grå punkter visar övriga prover i gruppen.';
   reveal($('chart'),$('chart').querySelector('.active'),32);
 }
 function stepGene(dir) {
@@ -231,7 +240,14 @@ function show(title) {
   $("content").replaceChildren();
   if (title === "help")
     $("content").append($("manual").content.cloneNode(true));
-  else {
+  else if(title==='method') {
+    $('content').append($('methodHelp').content.cloneNode(true));
+    $('methodTitle').textContent=s.title+' · '+s.source;
+    $('methodNote').textContent=s.note;
+    $('methodDetails').textContent=s.bulk?'Varje värde är log₂(CPM + 1) för en gen i hela vävnadsprovet.':
+      'Andelen dubbelpositiva celler avser celler där båda RNA-signalerna är över noll. Värdena beräknas på hela provet.'+
+      (Math.min(selected(0).n,selected(1).n)<20?' Minst ett prov har färre än 20 celler. Tolka försiktigt.':'');
+  } else {
     const h = document.createElement("h2");
     h.id="modalTitle"; h.textContent = "Datakällor";
     $("content").append(h);
@@ -310,8 +326,23 @@ function selectedCounts(g) {
 $("study").onchange = changeStudy;
 $("a").onchange = () => syncB();
 $("lock").onchange = () => syncB(true);
-$("b").onchange = $("order").onchange = $("query").oninput = render;
+$("b").onchange = $("order").onchange = render;
+$("query").oninput = () => {
+  document.querySelector('main').scrollTop=0;
+  render();
+};
+$("query").onkeydown = e => {
+  if (e.key==='Escape' && $('query').value) {e.preventDefault();$('reset').click();return;}
+  if (!visible.length) return;
+  if (['ArrowDown','ArrowUp'].includes(e.key)) {
+    e.preventDefault();stepGene(e.key==='ArrowDown'?1:-1);
+  } else if (e.key==='Enter') {
+    e.preventDefault();$('query').blur();
+    document.querySelector('main').scrollTop=0;
+  }
+};
 $("help").onclick = () => show("help");
+$("method").onclick = () => show("method");
 $("sources").onclick = () => show("sources");
 document.addEventListener("keydown", (e) => {
   if ($("modal").open || e.ctrlKey || e.altKey || e.metaKey) return;
