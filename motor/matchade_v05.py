@@ -20,7 +20,7 @@ def build():
     with gzip.open(DATA / 'patient_metadata_new.gz', 'rt') as f:
         reader = csv.reader(f, delimiter='\t')
         if next(reader)[2:6] != ['patient', 'tum.norm', 'level1_celltype', 'level2_celltype']:
-            raise ValueError('├ändrat metadataformat')
+            raise ValueError('Ändrat metadataformat')
         meta = {r[0]: r[3:7] for r in reader}
     values = {}
     with gzip.open(DATA / 'cSCC_counts.gz', 'rt') as f:
@@ -30,7 +30,7 @@ def build():
         person, tissue, cell, subtype = np.array([meta[i] for i in ids]).T
         for expected in ([i[1:] for i in person], ['1' if t == 'Tumor' else '0' for t in tissue]):
             if next(f).strip().split('\t')[1:] != expected:
-                raise ValueError('Fel patient eller v├ñvnad')
+                raise ValueError('Fel patient eller vävnad')
         for row in f:
             name, data = row.split('\t', 1)
             name = name.strip('"')

@@ -1,4 +1,4 @@
-"""GSE125285. H├Ñll v├ñvnadens log2(CPM+1) ├Ñtskilt fr├Ñn cellandelar."""
+"""GSE125285. Håll vävnadens log2(CPM+1) åtskilt från cellandelar."""
 import csv
 import gzip
 import math
@@ -21,13 +21,13 @@ def build():
         side = {'Normal adjacent tissue': 'N', 'Tumor': 'T'}[fields['tissue']]
         title = patient + '-' + side
         if '!Sample_title = ' + title + '\n' not in sample:
-            raise ValueError('Provnamnet st├ñmmer inte med patient och v├ñvnad')
+            raise ValueError('Provnamnet stämmer inte med patient och vävnad')
         pair = patients.setdefault((cancer, patient), {})
         if side in pair:
             raise ValueError('Dubblett')
         pair[side] = title + '1'
     if Counter(c for c, _ in patients) != {'BCC': 25, 'SCC': 10} or len({p for _, p in patients}) != 35:
-        raise ValueError('Ov├ñntad f├Ârdelning')
+        raise ValueError('Oväntad fördelning')
     with (UT / 'alla_par.csv').open(encoding='utf-8-sig') as f:
         genes = {r[k] for r in csv.DictReader(f) for k in ['Gen_A', 'Gen_B']}
     out, seen = [], set()

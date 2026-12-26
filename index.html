@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Roll & Kontakt | RNA-analys</title>
+    <link rel="stylesheet" href="app/style.css" />
+    <script defer src="app/data.js"></script>
+    <script defer src="app/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="13" cy="13" r="10" />
+          <circle cx="23" cy="23" r="10" />
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="24" cy="24" r="3" /></svg
+        >Roll & Kontakt
+      </div>
+      <span class="version">Forskningsläge · v0.5</span>
+      <div class="push"></div>
+      <button id="sources">Datakällor</button
+      ><button aria-label="Öppna manual" title="Manual (F1)" id="help">
+        ?
+      </button>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>RNA-jämförelse</h1>
+          <p>Hudonkologi · Endast för forskning, ej för diagnostik</p>
+        </div>
+        <button id="save">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" /></svg
+          >Exportera CSV
+        </button>
+      </div>
+      <section class="controls">
+        <div class="grid">
+          <label>Studie och urval<select id="study"></select></label>
+          <div>
+            <label>Jämförelse</label>
+            <div id="modes"></div>
+          </div>
+        </div>
+        <div class="grid samples">
+          <label><i></i>Prov A<select id="a"></select></label
+          ><label><i class="teal"></i>Prov B<select id="b"></select></label>
+        </div>
+        <div class="foot">
+          <label><input type="checkbox" id="lock" checked /> Samma person</label
+          ><span id="source"></span>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="list">
+          <div class="bar">
+            <h2 id="genes"></h2>
+            <select id="order" aria-label="Sortering">
+              <option value="diff">Störst skillnad</option>
+              <option value="name">Namn A–Ö</option>
+              <option value="a">Högst i A</option>
+              <option value="b">Högst i B</option>
+            </select>
+          </div>
+          <input
+            type="search"
+            id="query"
+            placeholder="Sök gen, t.ex. EPCAM"
+            aria-label="Sök gen"
+          />
+          <div class="row labels">
+            <span id="unit"></span><span>Prov A</span><span>Prov B</span
+            ><span>A − B</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section class="detail">
+          <div class="bar">
+            <h2 id="focus"></h2>
+            <span id="tag"></span>
+          </div>
+          <div id="stats" aria-live="polite"></div>
+          <div class="bar">
+            <h3 id="title"></h3>
+            <span id="scale"></span>
+          </div>
+          <p id="summary"></p>
+          <div id="chart"></div>
+          <p id="note"></p>
+        </section>
+      </div>
+    </main>
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Stäng">×</button></form>
+      <div id="content"></div>
+    </dialog>
+    <template id="manual"
+      ><h2>Snabbmanual</h2>
+      <p>
+        1. Välj studie. För tumör och normal hud från samma person väljer du
+        GSE144236 och markerar <b>Samma person</b>. Prov B följer då prov A.
+      </p>
+      <p>
+        2. Byt jämförelse för att se två olika tumörprov eller två olika
+        normalprov. Alternativ som saknar underlag är låsta. Frisk betyder här
+        normal hud enligt källan. Intilliggande vävnad får en egen beteckning.
+      </p>
+      <p>
+        3. Välj en rad eller sök efter en gen. För celler visas andelen med RNA
+        från båda generna över noll. A minus B uttrycks i procentenheter (pe).
+        För vävnad visas en gens log₂(CPM + 1) och differensen på samma skala.
+      </p>
+      <p>
+        4. Diagrammet visar alla relevanta prov i urvalet. En linje mellan två
+        punkter anger samma person. Små prov ger osäkra andelar. En skillnad
+        bevisar varken sjukdom eller behandlingseffekt.
+      </p>
+      <p>
+        CSV följer sökningen och valda prover. F1 eller ? öppnar hjälpen, /
+        söker och Esc stänger rutan.
+      </p></template
+    >
+  </body>
+</html>
