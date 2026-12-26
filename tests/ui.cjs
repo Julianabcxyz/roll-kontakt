@@ -57,6 +57,27 @@ const path = require("node:path");
       });
       assert.deepEqual(overflow, []);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      // The controls take the full row for hit testing. Measure the text itself.
+      const cramped = await page.evaluate(() => {
+        const violations = [];
+        for (const bar of document.querySelectorAll('.controls, .row.labels, .detail > section > .bar')) {
+          const bounds = bar.getBoundingClientRect();
+          const walker = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+          const range = document.createRange();
+          while (walker.nextNode()) {
+            const text = walker.currentNode;
+            if (!text.textContent.trim() || text.parentElement.closest('option, svg')) continue;
+            range.selectNodeContents(text);
+            const box = range.getBoundingClientRect();
+            if (!box.height) continue;
+            const inset = Math.min(box.top - bounds.top, bounds.bottom - box.bottom,
+              box.left - bounds.left, bounds.right - box.right);
+            if (inset < 7.5) violations.push([text.textContent, inset]);
+          }
+        }
+        return violations;
+      });
+      assert.deepEqual(cramped, []);
     }
     assert.equal(await count(), 39);
     assert.equal(
@@ -178,6 +199,9 @@ const path = require("node:path");
     await page.setViewportSize({ width: 375, height: 810 });
     await page.screenshot({ path: "rk_data/phone.png", fullPage: true });
     await checkLayout();
+    await page.setViewportSize({ width: 320, height: 750 });
+    await checkLayout();
+    await page.setViewportSize({ width: 375, height: 810 });
     await page.selectOption("#study", "GSE141526");
     await checkLayout();
     assert.deepEqual(errors, []);

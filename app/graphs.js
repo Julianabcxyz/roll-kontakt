@@ -122,6 +122,9 @@ function drawField() {
   frame = null;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h || !field.length) return;
+  const meta = $('fieldMeta');
+  const metaRight = meta.offsetLeft + meta.offsetWidth + 6;
+  const metaBottom = meta.offsetTop + meta.offsetHeight;
   const pixelRatio = Math.min(2,window.devicePixelRatio || 1);
   if(canvas.width!==Math.round(w*pixelRatio)||canvas.height!==Math.round(h*pixelRatio)) {
     canvas.width=Math.round(w*pixelRatio); canvas.height=Math.round(h*pixelRatio);
@@ -147,8 +150,10 @@ function drawField() {
     line([-1,-1,-1],end,'#536a82');
     const [x,y]=project(...end);
     ctx.fillStyle='#91a9bd';ctx.font='11px Consolas,monospace';
-    if(x>=0 && x<w-22 && y>=0 && y<h)
-      ctx.fillText((map?['t1','t2','t3']:['A','B','Med'])[i],x+3,Math.max(14,y-4));
+    if(x>=0 && x<w-22 && y>=0 && y<h) {
+      const top = x < metaRight ? metaBottom + 15 : 14;
+      ctx.fillText((map?['t1','t2','t3']:['A','B','Med'])[i],x+3,Math.max(top,y-4));
+    }
   }
   projected = field.map(p=>{
     const [x,y,z]=project(...p.xyz);
