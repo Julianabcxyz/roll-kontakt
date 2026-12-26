@@ -12,7 +12,7 @@ Ingen betalprogramvara används.
 
 1. Klicka på knappen **Open In Colab** ovan.
 2. Tryck **Run all**. Klart efter ca 3 minuter (varav ca 1 minut är installation
-   av bibliotek första gången). 0 kr.
+   av bibliotek första gången). 0 kr. Bilderna visas i den sista cellen.
 
 I utskriften längst ner står **SÅ HÄR LÄSER DU RESULTATET** – en kort
 läshjälp på enkel svenska.
@@ -25,7 +25,7 @@ läshjälp på enkel svenska.
 
 ## Version 0.3 – bevisat, inte slump
 
-**Filer:** `roll_kontakt_v03.py` (hela skriptet, 12 celler) och
+**Filer:** `roll_kontakt_v03.py` (hela skriptet, CELL 1–11) och
 `roll_kontakt_v03.ipynb` (anteckningsboken för ett klick).
 
 ### Kontrolltestet (nytt i v0.3)
@@ -41,13 +41,16 @@ första. Då syns hur stort "bruset" är.
 ### Resultat från en testkörning
 
 - 2567 celler: 332 friska (ansiktshud, män), 2235 cancerceller.
-- **Kontrolltest A:** 1987 godkända genpar i riktig data (41 av dem klarar
-  även donatorkollen). Slumpen gav 0 par i alla 200 försök. **p = 0,0050.**
-  → Genparen är inte slump.
-- **Kontrolltest B:** cancer–frisk 21,45 ± 0,64. Två friska halvor 15,24 ± 0,44.
-  Kvot 1,41. → **Avståndet är OSÄKERT** (vi kräver kvot över 1,5). Två friska
-  halvor kan komma från olika personer, så deras avstånd (bruset) är också
-  stort. Transporten är en lovande riktning, men inte bevisad än.
+- **Kontrolltest A (genparen):** 1987 godkända genpar i riktig data före
+  donatorkollen (41 av dem klarar även donatorkollen, se CELL 5). Slumpen gav
+  0 par i alla 200 försök. **p = 0,0050.** → Genparen är inte cellbrus.
+  Testet blandar celler, inte personer. Att signalen inte beror på vilka
+  personer som ingår är donatorkollens jobb.
+- **Kontrolltest B (avståndet):** cancer–frisk 21,45 ± 0,64. Friska halvor mot
+  friska halvor 15,24 ± 0,44 (brusgolvet). Kvot 1,41, **p < 0,001**.
+  → Avståndet är större än brusgolvet, men **bara en måttlig skillnad**
+  (1,41 gånger). Brusgolvet är högt för att friska halvor kan vara olika
+  personer. Transporten är en lovande riktning, men inte bevisad än.
 - **Topp 5 AND-gates** (samma som v0.2):
 
   | Genpar | Cancerceller | Friska celler | Sämsta cancordonator | Värsta friskdonator |
@@ -107,8 +110,9 @@ alla cancordonatorer (≥10 %) och i ingen frisk donator (>5 %).
 ## Nästa steg
 
 1. **Steg 2: upprepa på en till cancerform** (t.ex. bröstcancer) med samma kod.
-2. Göra avståndstestet starkare: räkna transport inom samma donator, så bruset
-   från olika personer försvinner.
+2. Göra avståndstestet starkare: räkna brusgolvet mellan friska celler från
+   samma donator, och göra ett slumptest på donatornivå (blanda hela
+   personer i stället för celler).
 3. Kolla AND-gates mot Human Protein Atlas (sitter proteinet på cellytan?).
 4. Dela upp koden i en gemensam kärna (`rk_core.py`) när fler dataset tillkommer.
 

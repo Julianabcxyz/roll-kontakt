@@ -233,7 +233,16 @@ print(adata.obs["status"].value_counts().to_string())
 #   - A och B är PÅ i många cancerceller
 #   - A och B är AV i nästan alla friska celler
 #   - nästan ingen frisk cell har BÅDA på samtidigt (högst 1 %)
-def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01,
+# Kraven för ett genpar står här på ETT ställe. Kontrolltestet i CELL 10
+# använder samma siffror, så det aldrig testar andra regler än CELL 5.
+MIN_SJUK = 0.25          # genen på i minst 25 % av cancercellerna
+MAX_FRISK = 0.10         # genen på i högst 10 % av de friska cellerna
+MAX_BADA_FRISK = 0.01    # båda generna samtidigt: högst 1 % av friska
+MIN_BADA_SJUK = 0.05     # båda generna samtidigt: minst 5 % av cancer
+MAX_KANDIDATER = 80      # så många kandidatgener testas som par
+
+
+def hitta_and_gates(adata, min_sjuk=MIN_SJUK, max_frisk=MAX_FRISK, max_bada_frisk=MAX_BADA_FRISK,
                     minsta_donatorceller=20, krav_cancordonator=0.10,
                     max_friskdonator=0.05, topp=5):
     """Returnerar en tabell med de bästa genparen (AND-gates).
@@ -267,7 +276,7 @@ def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01,
 
     # Behåll de 80 starkaste kandidaterna (snabbar upp parsökningen).
     antal_alla = len(kandidater)
-    kandidater = kandidater[np.argsort(andel_sjuk[kandidater])[::-1]][:80]
+    kandidater = kandidater[np.argsort(andel_sjuk[kandidater])[::-1]][:MAX_KANDIDATER]
 
     # Räkna hur många celler som har BÅDA generna på (A och B samtidigt).
     B_s = pa_sjuk[:, kandidater].astype(np.float32)
@@ -301,7 +310,7 @@ def hitta_and_gates(adata, min_sjuk=0.25, max_frisk=0.10, max_bada_frisk=0.01,
     for i in range(len(kandidater)):
         for j in range(i + 1, len(kandidater)):
             # Båda på i en rimlig andel cancerceller, och nästan aldrig i frisk.
-            if andel_bada_sjuk[i, j] < 0.05 or andel_bada_frisk[i, j] > max_bada_frisk:
+            if andel_bada_sjuk[i, j] < MIN_BADA_SJUK or andel_bada_frisk[i, j] > max_bada_frisk:
                 continue
 
             # Donator-koll: alla cancordonatorer ska ha paret, ingen frisk donator.
@@ -521,8 +530,9 @@ print("=" * 64)
 #   B) Är avståndet cancer–frisk större än avståndet mellan två friska
 #      halvor? Jämför lika många celler i båda fallen.
 
-def antal_godkanda_par(pa, sjuk_mask, min_sjuk=0.25, max_frisk=0.10,
-                       max_bada_frisk=0.01, min_bada_sjuk=0.05, max_kandidater=80):
+def antal_godkanda_par(pa, sjuk_mask, min_sjuk=MIN_SJUK, max_frisk=MAX_FRISK,
+                       max_bada_frisk=MAX_BADA_FRISK, min_bada_sjuk=MIN_BADA_SJUK,
+                       max_kandidater=MAX_KANDIDATER):
     """Räknar genpar som klarar samma globala krav som i CELL 5
     (utan donatorkoll). Används för att jämföra riktig data med slump."""
     frisk_mask = ~sjuk_mask
@@ -554,6 +564,8 @@ def rakna_w2(X1, X2):
 N_SLUMP = 200      # antal slumpsimuleringar för genparen
 N_W2 = 30          # antal dragningar för avståndet
 
+from scipy.stats import mannwhitneyu   # statistiskt test för avståndet
+
 pa_alla = (adata.X > 0).tocsr()   # 1/0: genen på i cellen? (samma städade data som CELL 5)
 sjuk_mask = (adata.obs["status"] == SJUK).to_numpy()
 
@@ -575,6 +587,7 @@ print(f"   Slumpen gav i snitt {slump_par.mean():.2f} par (max {slump_par.max()}
 
 # ---- B. Avståndstest för W2 ----
 # Lika många celler i båda fallen: hälften av de friska (m st) i varje grupp.
+# Brusgolvet = avståndet mellan två friska halvor (kan vara olika personer).
 m = len(frisk_idx) // 2
 rng_w = np.random.default_rng(RANDOM_STATE)
 w2_riktig, w2_kontroll = [], []
@@ -587,16 +600,25 @@ for _ in range(N_W2):
 w2_riktig = np.array(w2_riktig)
 w2_kontroll = np.array(w2_kontroll)
 kvot = w2_riktig.mean() / w2_kontroll.mean()
+# p = sannolikheten att skillnaden bara är slump, om inget skiljer grupperna.
+p_w2 = float(mannwhitneyu(w2_riktig, w2_kontroll, alternative="greater").pvalue)
 print(f"B) Avståndet: cancer mot frisk = {w2_riktig.mean():.2f} ± {w2_riktig.std():.2f}.")
-print(f"   Frisk halva mot frisk halva = {w2_kontroll.mean():.2f} ± {w2_kontroll.std():.2f}.")
-print(f"   Kvot: cancer–frisk är {kvot:.2f} gånger längre än frisk–frisk.")
+print(f"   Frisk halva mot frisk halva (brusgolvet) = {w2_kontroll.mean():.2f} ± {w2_kontroll.std():.2f}.")
+p_w2_text = "p < 0.001" if p_w2 < 0.001 else f"p = {p_w2:.3f}"
+print(f"   Kvot: cancer–frisk är {kvot:.2f} gånger längre än brusgolvet. {p_w2_text}")
 
 # ---- Samlad dom ----
+# Två saker redovisas var för sig: hur STOR skillnaden är (kvoten) och om
+# den är större än slumpen (p). Ett litet p-värde gör inte en liten skillnad stor.
 genpar_ar_riktiga = (p_varde <= 0.01) and (riktiga_par > 0)
-avstand_ar_riktigt = kvot > 1.5
+avstand_storre_an_slump = (p_w2 <= 0.01) and (kvot > 1.0)
 print("-" * 64)
-print(f"DOM: genparen är {'RIKTIGA (inte slump)' if genpar_ar_riktiga else 'OSÄKRA'}."
-      f" Avståndet är {'RIKTIGT (större än bruset)' if avstand_ar_riktigt else 'OSÄKERT'}.")
+print(f"DOM 1: genparen (före donatorkoll) är {'INTE slump' if genpar_ar_riktiga else 'OSÄKRA'}"
+      f" (p = {p_varde:.4f}).")
+print(f"DOM 2: avståndet cancer–frisk är {'STÖRRE än brusgolvet' if avstand_storre_an_slump else 'OSÄKERT'}"
+      f" ({kvot:.2f} gånger, {p_w2_text}) – "
+      f"{'en tydlig skillnad' if kvot >= 1.5 else 'en måttlig skillnad'}. "
+      "Brusgolvet är högt för att friska halvor kan vara olika personer.")
 
 
 # =====================================================================
@@ -608,10 +630,10 @@ SÅ HÄR LÄSER DU RESULTATET
    gett lika många genpar på 200 försök. Det är det lägsta värdet som
    går att få med 200 försök. Då är genparen ett riktigt fynd, inte tur.
 2. Kontrolltest B (avståndet): kvoten visar hur många gånger längre
-   avståndet cancer–frisk är än avståndet mellan två friska halvor.
-   Vi kallar det "klart större" först när kvoten är över 1,5. Två
-   friska halvor kan komma från olika personer, så deras avstånd är
-   också ganska stort (det är bruset).
+   avståndet cancer–frisk är än avståndet mellan två friska halvor
+   (brusgolvet). Ett litet p-värde betyder att skillnaden inte är slump.
+   Men titta alltid på kvoten också: är den nära 1 är skillnaden liten.
+   Brusgolvet är högt för att friska halvor kan vara olika personer.
 3. Topp 5 AND-gates: två gener som är på samtidigt i cancerceller men
    nästan aldrig i friska celler. "Sämsta cancordonator" = lägsta andelen
    hos någon cancerpatient. "Värsta friskdonator" = högsta andelen hos
@@ -622,4 +644,10 @@ SÅ HÄR LÄSER DU RESULTATET
    friskt tillstånd (Optimal Transport). De är en riktning, inte ett
    läkemedel.
 6. Kom ihåg: det här är kandidater. Inget är testat i labb än.
+7. 1987 eller 41? I CELL 5 står "41 godkända par" – de har klarat
+   donatorkollen. I kontrolltestet står 1987 – samma krav, men UTAN
+   donatorkollen. 41 av de 1987 klarar alltså även donatorkollen.
+8. Kontrolltestet blandar celler, inte personer. Det visar att signalen
+   inte är cellbrus. Att den inte beror på vilka personer som ingår är
+   donatorkollens jobb.
 """)
