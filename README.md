@@ -1,6 +1,6 @@
 # Roll & Kontakt
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CapIncInc/roll-kontakt/blob/main/roll_kontakt_v03.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Julianabcxyz/roll-kontakt/blob/main/roll_kontakt_v03.ipynb)
 
 Öppen källkod för en biologisk fysikmotor: vi simulerar hur sjuka celler kan
 föras tillbaka till ett friskt tillstånd – innan någon rör ett provrör.
