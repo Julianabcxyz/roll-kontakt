@@ -1,10 +1,12 @@
-# Roll & Kontakt 0.5
+# Roll & Kontakt 0.6
 
 Lokal forskningsapp för att jämföra RNA i hudprover. Välj två prov, sök efter en gen och undersök skillnaderna mellan personer. Inga konton, abonnemang eller fjärrtjänster behövs för att använda appen.
 
 **Windows** — packa upp hela repot och dubbelklicka på **Starta.cmd**. På andra system öppnar du **index.html** med mappen **app** bredvid. F1 eller ? visar manualen. Tryck / för att söka. CSV-exporten följer ditt urval.
 
-Appen visar sparade, aggregerade forskningsdata. Den är inte validerad för diagnos, prognos eller behandlingsval. Läs [rapporten](RAPPORT_v05.md) och [underlaget för v0.4](RAPPORT_v04.md).
+Startvyn visar en roterbar cellkarta, en uttrycksmatris, ett punktdiagram och parade prov. Dra i kartan, zooma med + eller − och välj **Prov** för att se var cellerna från A och B ligger. Välj en punkt i **Prov A × B** för att byta genpar. Med **Genpar** i kartan ser du vilka visade celler som har båda RNA-signalerna.
+
+Appen visar bearbetade data från öppna forskningsstudier. Den är inte validerad för diagnos, prognos eller behandlingsval. Läs [arbetsrapporten för 0.6](RAPPORT_v06.md), [datakällorna för 0.5](RAPPORT_v05.md) och [underlaget för 0.4](RAPPORT_v04.md).
 
 ## Välj underlag
 
@@ -19,8 +21,8 @@ Enstaka geners uttryck i hel vävnad och andelen celler med två RNA-signaler ha
 
 ## Projektstruktur
 
-- [app](app/) innehåller gränssnitt och byggskript. data.js är en genererad kopia av utvalda tabeller.
-- [motor](motor/) innehåller analys och datainläsning för v0.4–0.5.
+- [app](app/) innehåller gränssnitt och byggskript. `data.js` innehåller provtabeller och `projection-data.js` innehåller tre färdigberäknade kartor.
+- [motor](motor/) innehåller analys och datainläsning för v0.4–0.6.
 - [resultat_v04](resultat_v04/) innehåller sparade resultat, även tilläggen för v0.5, för att befintliga sökvägar ska fungera.
 - [tests](tests/) kontrollerar datakopplingar och användargränssnitt.
 - Skripten v0.1–0.3 och den äldre [anteckningsboken](roll_kontakt_v03.ipynb) ligger kvar i roten för befintliga länkar och GitHub-kontroller. Verktygen i tools behövs inte för appen.
@@ -51,5 +53,7 @@ python motor/vavnad_v05.py
 python motor/panel_v05.py
 python app/build.py
 ~~~
+
+För att bygga om kartorna krävs också scikit-learn och lokala råfiler från v0.4 och matchade_v05. Kör `python motor/projection_v06.py` från projektroten och kör sedan testerna igen. De medföljande kartorna fungerar direkt utan Python.
 
 MIT gäller koden. Källdatans egna användningsvillkor gäller. Lägg aldrig privata journaler eller identifierbara patientuppgifter i repot.

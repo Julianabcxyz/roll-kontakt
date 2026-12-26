@@ -1,145 +1,138 @@
 <!doctype html>
 <html lang="sv">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
-    />
-    <title>Roll & Kontakt | RNA-analys</title>
-    <link rel="stylesheet" href="app/style.css" />
-    <script defer src="app/data.js"></script>
-    <script defer src="app/main.js"></script>
-  </head>
-  <body>
-    <header>
-      <div class="brand">
-        <svg
-          width="36"
-          height="36"
-          viewBox="0 0 36 36"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <circle cx="13" cy="13" r="10" />
-          <circle cx="23" cy="23" r="10" />
-          <circle cx="12" cy="12" r="3" />
-          <circle cx="24" cy="24" r="3" /></svg
-        >Roll & Kontakt
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Roll & Kontakt | RNA-analys</title>
+  <link rel="icon" href="app/mark.svg">
+  <link rel="stylesheet" href="app/style.css">
+  <link rel="stylesheet" href="app/workspace.css">
+  <script defer src="app/data.js"></script>
+  <script defer src="app/matrix.js"></script>
+  <script defer src="app/projection-data.js"></script>
+  <script defer src="app/graphs.js"></script>
+  <script defer src="app/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="app/mark.svg" width="33" height="33" alt="">Roll & Kontakt</div>
+    <h1>RNA-analys</h1><span id="source"></span>
+    <nav aria-label="Verktyg">
+      <button id="sources" aria-label="Datakällor" title="Datakällor"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span>Datakällor</span></button>
+      <button id="save" aria-label="Exportera CSV" title="Exportera valda prover som CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Exportera CSV</span></button>
+      <button id="help" aria-label="Öppna manual" title="Manual (F1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.45 2.45 0 1 1 3.6 2.2Q12 11.9 12 13.5m0 3h.01"/></svg></button>
+    </nav>
+  </header>
+  <section class="controls" aria-label="Studie och jämförelse">
+    <label class="study"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v12H3zM6 3h5l2 2h6"/></svg><select id="study" aria-label="Studie och urval"></select></label>
+    <div class="settings">
+      <div id="modes" role="group" aria-label="Jämförelse"></div>
+      <label class="lock"><input type="checkbox" id="lock" checked>Samma person</label>
+    </div>
+  </section>
+  <main>
+    <section class="list" aria-label="Genlista">
+      <div class="listTools">
+        <div class="bar"><h2 id="genes"></h2>
+          <label class="sort"><svg viewBox="0 0 24 24"><path d="M5 4v16l-3-3m3 3 3-3M10 6h11m-11 6h8m-8 6h5"/></svg>
+          <select id="order" aria-label="Sortering">
+            <option value="diff">Störst skillnad</option><option value="name">Namn A–Ö</option>
+            <option value="a">Högst i A</option><option value="b">Högst i B</option>
+          </select></label>
+        </div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="query" type="search" autocomplete="off" placeholder="Sök gen eller genpar" aria-label="Sök gen"><kbd>/</kbd>
+        </label>
       </div>
-      <span class="version">Forskningsläge · v0.5</span>
-      <div class="push"></div>
-      <button id="sources">Datakällor</button
-      ><button aria-label="Öppna manual" title="Manual (F1)" id="help">
-        ?
-      </button>
-    </header>
-    <main>
-      <div class="heading">
-        <div>
-          <h1>RNA-jämförelse</h1>
-          <p>Hudonkologi · Endast för forskning, ej för diagnostik</p>
-        </div>
-        <button id="save">
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-          >
-            <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" /></svg
-          >Exportera CSV
-        </button>
-      </div>
-      <section class="controls">
-        <div class="grid">
-          <label>Studie och urval<select id="study"></select></label>
-          <div>
-            <label>Jämförelse</label>
-            <div id="modes"></div>
+      <div class="row labels"><span id="unit"></span><span class="a">Prov A</span><span class="b">Prov B</span><span id="deltaLabel">A − B</span></div>
+      <div id="rows"></div>
+    </section>
+    <section class="detail" aria-label="Analys">
+      <div class="inspector">
+        <div class="bar">
+          <h2 id="focus"></h2>
+          <div class="step">
+            <button id="prev" aria-label="Föregående rad" title="Föregående rad (↑)"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button id="next" aria-label="Nästa rad" title="Nästa rad (↓)"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
           </div>
+          <span id="tag"></span>
         </div>
-        <div class="grid samples">
-          <label><i></i>Prov A<select id="a"></select></label
-          ><label><i class="teal"></i>Prov B<select id="b"></select></label>
-        </div>
-        <div class="foot">
-          <label><input type="checkbox" id="lock" checked /> Samma person</label
-          ><span id="source"></span>
-        </div>
-      </section>
-      <div class="workspace">
-        <section class="list">
-          <div class="bar">
-            <h2 id="genes"></h2>
-            <select id="order" aria-label="Sortering">
-              <option value="diff">Störst skillnad</option>
-              <option value="name">Namn A–Ö</option>
-              <option value="a">Högst i A</option>
-              <option value="b">Högst i B</option>
-            </select>
-          </div>
-          <input
-            type="search"
-            id="query"
-            placeholder="Sök gen, t.ex. EPCAM"
-            aria-label="Sök gen"
-          />
-          <div class="row labels">
-            <span id="unit"></span><span>Prov A</span><span>Prov B</span
-            ><span>A − B</span>
-          </div>
-          <div id="rows"></div>
-        </section>
-        <section class="detail">
-          <div class="bar">
-            <h2 id="focus"></h2>
-            <span id="tag"></span>
+        <div class="readings">
+          <div class="picks">
+            <label class="a"><i></i>A<select id="a" aria-label="Prov A"></select></label>
+            <label class="b"><i></i>B<select id="b" aria-label="Prov B"></select></label>
+            <span>Skillnad A − B</span>
           </div>
           <div id="stats" aria-live="polite"></div>
-          <div class="bar">
-            <h3 id="title"></h3>
-            <span id="scale"></span>
-          </div>
-          <p id="summary"></p>
-          <div id="chart"></div>
-          <p id="note"></p>
-        </section>
+        </div>
       </div>
-    </main>
-    <dialog id="modal">
-      <form method="dialog"><button aria-label="Stäng">×</button></form>
-      <div id="content"></div>
-    </dialog>
-    <template id="manual"
-      ><h2>Snabbmanual</h2>
-      <p>
-        1. Välj studie. För tumör och normal hud från samma person väljer du
-        GSE144236 och markerar <b>Samma person</b>. Prov B följer då prov A.
-      </p>
-      <p>
-        2. Byt jämförelse för att se två olika tumörprov eller två olika
-        normalprov. Alternativ som saknar underlag är låsta. Frisk betyder här
-        normal hud enligt källan. Intilliggande vävnad får en egen beteckning.
-      </p>
-      <p>
-        3. Välj en rad eller sök efter en gen. För celler visas andelen med RNA
-        från båda generna över noll. A minus B uttrycks i procentenheter (pe).
-        För vävnad visas en gens log₂(CPM + 1) och differensen på samma skala.
-      </p>
-      <p>
-        4. Diagrammet visar alla relevanta prov i urvalet. En linje mellan två
-        punkter anger samma person. Små prov ger osäkra andelar. En skillnad
-        bevisar varken sjukdom eller behandlingseffekt.
-      </p>
-      <p>
-        CSV följer sökningen och valda prover. F1 eller ? öppnar hjälpen, /
-        söker och Esc stänger rutan.
-      </p></template
-    >
-  </body>
-</html>
+      <section class="matrix" aria-labelledby="matrixTitle">
+        <div class="bar"><h3 id="matrixTitle">Uttrycksmatris</h3><span id="dimensions"></span>
+          <div id="legend"></div>
+          <button id="expand" title="Förstora matris" aria-label="Förstora matris" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+        <div id="matrixScroll"><div id="matrix" tabindex="0" role="group" aria-label="Uttryck per prov. Flytta med piltangenter och välj med Enter." aria-describedby="readout"></div></div>
+        <div id="readout" aria-live="polite"></div>
+      </section>
+      <section class="field3d" aria-labelledby="fieldTitle">
+        <div class="bar fieldHead">
+          <h3 id="fieldTitle">Cellkarta</h3>
+          <div id="colorBy" role="group" aria-label="Färga celler efter">
+            <button data-color="cluster" aria-pressed="true">Kluster</button>
+            <button data-color="sample" aria-pressed="false">Prov</button>
+            <button data-color="gene" aria-pressed="false">Genpar</button>
+          </div>
+          <div class="fieldTools">
+            <button id="fieldAuto" aria-pressed="false" aria-label="Rotera automatiskt" title="Rotera automatiskt"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></button>
+            <button id="fieldReset" title="Återställ kameran" aria-label="Återställ kameran"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+            <button id="fieldExpand" title="Förstora 3D-vyn" aria-label="Förstora 3D-vyn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+          </div>
+        </div>
+        <div class="fieldBody">
+          <canvas id="scatter3d" tabindex="0" aria-label="3D-diagram. Dra eller använd piltangenterna för att rotera. Zooma med plus och minus."></canvas>
+          <span id="fieldMeta"></span>
+          <div id="fieldLegend"></div>
+          <div id="zoom"><button id="zoomIn" aria-label="Zooma in">+</button><button id="zoomOut" aria-label="Zooma ut">−</button></div>
+          <span id="probe" hidden></span>
+        </div>
+        <div id="fieldReadout"></div>
+      </section>
+      <section class="correlation" aria-labelledby="scatterTitle">
+        <div class="bar"><h3 id="scatterTitle">Prov A × B</h3><span id="scatterUnit"></span></div>
+        <div id="scatterWrap"><svg id="comparison" aria-label="Punktdiagram för prov A och B"></svg></div>
+        <div id="scatterReadout"></div>
+      </section>
+      <section class="distribution">
+        <div class="bar"><h3 id="title"></h3><span id="scale"></span>
+          <button id="range" aria-pressed="false" title="Växla mellan automatisk skala och 0–100 %">0–100 %</button>
+        </div>
+        <div class="chartGrid" id="axis"></div>
+        <div id="chart" tabindex="0" aria-label="Mätvärden per prov"></div>
+        <p id="summary"></p>
+      </section>
+      <div class="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><p id="note"></p></div>
+    </section>
+    <div id="empty" hidden>Ingen matchande gen. Prova ett annat namn eller <button id="reset">rensa sökningen</button>.</div>
+  </main>
+  <footer><span id="footnote"></span><span>Endast forskning · Ej för diagnostik</span><span>v0.6</span></footer>
+  <dialog id="modal" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Stäng">×</button></form><div id="content"></div></dialog>
+  <template id="manual">
+    <h2 id="modalTitle">Snabbmanual</h2>
+    <h3>Välj prov</h3>
+    <p>Välj studie och jämförelse. I GSE144236 kan du jämföra tumör med normal hud från samma person. När <b>Samma person</b> är markerat följer B ditt val av A. Frisk betyder normal hud enligt källan. Intilliggande vävnad visas separat.</p>
+    <h3>Läs värdena</h3>
+    <p>Välj en rad i listan. För celler visas andelen med RNA från båda generna över noll. A minus B visas i procentenheter (pe). För hel vävnad visas en gens log₂(CPM + 1) och skillnaden på samma skala. CSV följer sökningen och provvalet.</p>
+    <h3>Jämför prover</h3>
+    <p>Linjen mellan cirkel och romb kopplar bara ihop prover från samma person. Byt till 0–100 % för att jämföra flera diagram på samma skala. Små prov ger osäkra andelar. Skillnader bevisar varken sjukdom eller behandlingseffekt.</p>
+    <h3>3D och kluster</h3>
+    <p>Dra i diagrammet för att rotera och använd + eller − för att zooma. Uppspelningsknappen roterar vyn. Kameran återställs med den runda pilen. Håll pekaren över en punkt för att läsa av den.</p>
+    <p>I cellkartan motsvarar en punkt en cell i det visade urvalet. Kluster är beräknade grupper, inga fastställda celltyper. Välj en färg i teckenförklaringen för att framhäva en grupp. Prov markerar A och B. Genpar markerar celler där båda RNA-signalerna är över noll. Kartan är en projektion av genuttryck och visar inga fysiska avstånd. Andelarna i tabellen räknas på hela provet.</p>
+    <p>Utan cellkarta visas en 3D-punkt per genpar eller gen. Axlarna är A, B och medianen bland de visade proverna. Välj en punkt i A × B för att byta rad. På diagonalen är värdena lika.</p>
+    <h3>Utforska matrisen</h3>
+    <p>Varje kolumn följer en rad i genlistan. Ljusare färg betyder högre värde på en gemensam kvadratrotsskala. Vid parning ligger A ovanför B för varje person. Välj en ruta för att byta gen och, vid parning, person. I övriga lägen ändras bara genen.</p>
+    <p><kbd>↑</kbd> <kbd>↓</kbd> byter gen i listan. I matrisen flyttar piltangenterna markören och Enter väljer rutan. <kbd>/</kbd> söker, <kbd>F1</kbd> eller <kbd>?</kbd> öppnar manualen och <kbd>Esc</kbd> stänger.</p>
+  </template>
+</body></html>
