@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Kontrollera att skriptet är giltig Python
-        run: python -m py_compile roll_kontakt_v01.py
+      - name: Kontrollera att alla skript är giltig Python
+        run: python -m py_compile roll_kontakt_v01.py roll_kontakt_v02.py tools/autopush.py
 
       - name: Kontrollera att inga TODO finns kvar
-        run: "! grep -n 'TODO' roll_kontakt_v01.py"
+        run: "! grep -n 'TODO' roll_kontakt_v01.py roll_kontakt_v02.py"
