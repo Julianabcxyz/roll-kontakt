@@ -1,0 +1,14 @@
+# Hämtad forskningsdata (laddas ner automatiskt av skriptet – ska inte in i git)
+rk_data/
+
+# Bilder och loggar som skriptet skapar när det körs
+roll_kontakt_v01_*.png
+.autopush.log
+
+# Freebuff-mappen (innehåller projekt-id, ska inte delas)
+.freebuff/
+
+# Python-skräp
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
