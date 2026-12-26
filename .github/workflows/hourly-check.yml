@@ -1,0 +1,26 @@
+name: Kontroll varje timme
+
+# Körs automatiskt en gång i timmen (och när någon sparar i repot).
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+  push:
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kontrollera att skriptet är giltig Python
+        run: python -m py_compile roll_kontakt_v01.py
+
+      - name: Kontrollera att inga TODO finns kvar
+        run: "! grep -n 'TODO' roll_kontakt_v01.py"
