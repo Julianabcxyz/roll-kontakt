@@ -20,7 +20,10 @@ jobs:
           python-version: "3.12"
 
       - name: Kontrollera att alla skript är giltig Python
-        run: python -m py_compile roll_kontakt_v01.py roll_kontakt_v02.py tools/autopush.py
+        run: python -m py_compile roll_kontakt_v01.py roll_kontakt_v02.py roll_kontakt_v03.py tools/autopush.py
+
+      - name: Kontrollera att anteckningsboken är giltig JSON
+        run: python -c "import json; json.load(open('roll_kontakt_v03.ipynb', encoding='utf-8'))"
 
       - name: Kontrollera att inga TODO finns kvar
-        run: "! grep -n 'TODO' roll_kontakt_v01.py roll_kontakt_v02.py"
+        run: "! grep -n 'TODO' roll_kontakt_v01.py roll_kontakt_v02.py roll_kontakt_v03.py"
